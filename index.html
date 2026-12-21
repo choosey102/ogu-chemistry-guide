@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Справочник к зачёту по химии — Лечебное дело (ОГУ им. И.С. Тургенева)</title>
+  <meta name="description" content="Интерактивный справочник для подготовки к письменному зачёту по химии (31.05.01 Лечебное дело, ОГУ им. И.С. Тургенева): теория, формулы, 32 элемента с орбиталями и реакциями, 54 задач, 132 тестов, 42 карточек." />
+  <style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d7dee8;
+  --card-border: #e5eaf1;
+  --fg: #17202e;
+  --muted: #526075;
+  --primary: #1d5fd6;
+  --primary-fg: #ffffff;
+  --primary-soft: rgba(29, 95, 214, 0.10);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.11);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --error: #b91c1c;
+  --error-soft: rgba(185, 28, 28, 0.11);
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #161d28;
+  --surface-2: #1f2937;
+  --border: #2c3849;
+  --card-border: #243041;
+  --fg: #e8eef6;
+  --muted: #98a6ba;
+  --primary: #5b9bff;
+  --primary-fg: #081220;
+  --primary-soft: rgba(91, 155, 255, 0.14);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.13);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --error: #f87171;
+  --error-soft: rgba(248, 113, 113, 0.14);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+sub, sup { font-size: 72%; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.45em; }
+sub { bottom: -0.22em; }
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+code {
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+pre {
+  margin: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12.5px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+a { color: var(--primary); }
+.hidden { display: none !important; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+@media (min-width: 640px) { .container { padding: 0 22px; } }
+
+/* Header & Tabs */
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 14px; padding: 10px 0 8px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-badge {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  background: var(--primary); color: var(--primary-fg);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; letter-spacing: -0.02em;
+}
+.brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; margin: 0; }
+.brand-sub { font-size: 12px; color: var(--muted); margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 12px;
+}
+.progress-track { width: 52px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--success); transition: width 0.3s ease; }
+
+nav.tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 9px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+nav.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  padding: 6px 12px; border-radius: 9px; font-size: 13px; font-weight: 500;
+  white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
+}
+.tab-btn:hover { border-color: var(--primary); }
+.tab-btn[aria-selected="true"] {
+  background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+}
+
+/* Controls */
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
+}
+.btn:hover { border-color: var(--primary); }
+.btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-success { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); font-weight: 600; }
+.btn-warning { background: var(--warning-soft); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); font-weight: 600; }
+.btn-link { background: transparent; border: none; color: var(--muted); text-decoration: underline; padding: 2px 4px; font-size: 12px; cursor: pointer; }
+.btn-link:hover { color: var(--error); }
+
+.pill-btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.pill-btn:hover { border-color: var(--primary); }
+.pill-btn[data-active="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+input[type="search"], input[type="text"] {
+  width: 100%; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  font-size: 13.5px; outline: none; transition: border-color 0.15s;
+}
+input[type="search"]:focus { border-color: var(--primary); }
+input[type="checkbox"] { accent-color: var(--success); width: 15px; height: 15px; cursor: pointer; }
+
+/* Layout & Cards */
+main { padding: 18px 0 36px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.toolbar { display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 640px) { .toolbar { flex-direction: row; align-items: center; } .toolbar .grow { flex: 1; } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+}
+.subcard {
+  background: var(--surface-2); border: 1px solid var(--card-border);
+  border-radius: 10px; padding: 11px 13px;
+}
+.subcard-outline {
+  background: var(--surface); border: 1px solid var(--card-border);
+  border-radius: 10px; padding: 11px 13px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 920px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.ticket-key-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 12px; }
+@media (min-width: 540px) { .ticket-key-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 820px) { .ticket-key-grid { grid-template-columns: repeat(5, 1fr); } }
+.key-chip { background: var(--surface-2); padding: 5px 8px; border-radius: 7px; font-family: ui-monospace, monospace; }
+
+.metric-label { font-size: 12px; color: var(--muted); }
+.metric-val { font-size: 19px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.metric-val.ok { color: var(--success); }
+.metric-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.badge {
+  display: inline-block; font-size: 11.5px; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--fg);
+}
+.badge-primary { background: var(--primary-soft); color: var(--primary); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-error { background: var(--error-soft); color: var(--error); }
+
+.alert {
+  border-radius: 10px; padding: 10px 13px; font-size: 12.5px; line-height: 1.5;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  background: var(--warning-soft);
+}
+.alert-ok {
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+  background: var(--success-soft);
+}
+.alert-err {
+  border-color: color-mix(in srgb, var(--error) 45%, transparent);
+  background: var(--error-soft);
+}
+
+/* Accordion */
+details.acc {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+}
+details.acc > summary {
+  list-style: none; cursor: pointer; padding: 13px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: background 0.15s;
+}
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+details.acc .acc-body {
+  padding: 13px 16px 16px; border-top: 1px solid var(--card-border);
+}
+.chev { color: var(--muted); font-size: 12px; transition: transform 0.2s ease; display: inline-block; flex-shrink: 0; }
+details[open] > summary .chev { transform: rotate(180deg); }
+.num-box {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 12.5px;
+}
+
+/* Check list items */
+.chk-item {
+  display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px;
+  border-radius: 10px; border: 1px solid var(--card-border); background: var(--surface);
+  cursor: pointer; transition: all 0.15s; font-size: 12.5px;
+}
+.chk-item:hover { border-color: var(--primary); }
+.chk-item.done { border-color: color-mix(in srgb, var(--success) 55%, transparent); background: var(--success-soft); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.tbl th {
+  text-align: left; color: var(--muted); font-weight: 600;
+  padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+table.tbl td {
+  padding: 7px 10px 7px 0; border-bottom: 1px solid var(--card-border); vertical-align: top;
+}
+table.tbl tr:last-child td { border-bottom: none; }
+
+/* Element cards + Orbital boxes */
+.el-head { display: flex; align-items: center; gap: 11px; }
+.el-tile {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--surface-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.el-tile .z { font-size: 11px; color: var(--muted); line-height: 1; }
+.el-tile .sym { font-size: 18px; font-weight: 800; line-height: 1.15; }
+.el-dl { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--card-border); font-size: 12.5px; display: grid; gap: 6px; }
+.el-dl dt { display: inline; font-weight: 700; }
+.el-dl dd { display: inline; margin: 0; }
+.orb-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
+.orb-group { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.orb-cells { display: inline-flex; }
+.orb-cell {
+  width: 22px; height: 22px; border: 1.3px solid var(--border);
+  background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: -1.5px;
+  font-family: ui-monospace, monospace;
+}
+.orb-cell + .orb-cell { border-left: none; }
+.orb-cell:first-child { border-radius: 4px 0 0 4px; }
+.orb-cell:last-child { border-radius: 0 4px 4px 0; }
+.orb-cell:only-child { border-radius: 4px; }
+.orb-lbl { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+.rxn-box {
+  background: var(--surface-2); border: 1px solid var(--card-border); border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; line-height: 1.6; margin-top: 4px;
+}
+
+/* Quiz */
+.quiz-opts { display: grid; grid-template-columns: 1fr; gap: 7px; }
+@media (min-width: 640px) { .quiz-opts { grid-template-columns: repeat(2, 1fr); } }
+.quiz-opt {
+  appearance: none; text-align: left; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--card-border); background: var(--bg); color: var(--fg);
+  font-size: 12.5px; cursor: pointer; transition: all 0.14s; line-height: 1.4;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.is-right { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+.quiz-opt.is-wrong { border-color: var(--error); background: var(--error-soft); }
+.quiz-opt.is-dim { opacity: 0.58; }
+
+/* Flashcards */
+.fc-wrap { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.fc-stage { perspective: 1200px; cursor: pointer; user-select: none; }
+.fc-inner {
+  position: relative; width: 100%; min-height: 270px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.fc-stage.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backdrop-filter: none;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+  padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); border-color: var(--primary); }
+.fc-front-txt { text-align: center; font-size: 18px; font-weight: 700; line-height: 1.35; padding: 12px 0; }
+.fc-back-txt { text-align: center; font-size: 14.5px; line-height: 1.55; padding: 8px 0; }
+.fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* Text helpers */
+h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
+h3 { margin: 0; font-size: 14px; font-weight: 700; }
+p { margin: 0; }
+ul.tight { margin: 4px 0 0; padding-left: 18px; }
+ul.tight li { margin-bottom: 3px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.xs { font-size: 11.5px; }
+.ok-txt { color: var(--success); font-weight: 700; }
+.warn-txt { color: var(--warning); font-weight: 600; }
+.center { text-align: center; }
+
+footer {
+  max-width: 1140px; margin: 18px auto 0; padding: 18px 20px 30px;
+  border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); text-align: center;
+}
+
+@media print {
+  .no-print, header, footer { display: none !important; }
+  details.acc > .acc-body { display: block !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card, details.acc { box-shadow: none !important; break-inside: avoid; }
+}
+
+
+/* Enhanced Theory & Formula readability */
+.tldr-box {
+  background: var(--primary-soft);
+  border-left: 3.5px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.ex-box {
+  background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.tip-box {
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.svg-box {
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  padding: 10px;
+  overflow-x: auto;
+}
+.svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.svg-cap { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+.f-vars {
+  font-size: 11.8px; color: var(--muted); line-height: 1.5;
+  padding-top: 2px;
+}
+.f-vars strong { color: var(--fg); }
+.f-ex {
+  background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.f-trap {
+  background: var(--warning-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.step-list { counter-reset: st; list-style: none; padding-left: 0; margin: 4px 0 0; display: grid; gap: 5px; }
+.step-list li {
+  counter-increment: st; display: flex; gap: 8px; align-items: flex-start;
+}
+.step-list li::before {
+  content: counter(st); width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
+  background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 11px;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+</style>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('ogu_chem_theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">H₂</div>
+        <div>
+          <h1 class="brand-title">Справочник к зачёту по химии</h1>
+          <p class="brand-sub">31.05.01 Лечебное дело · ОГУ им. И.С. Тургенева · РПД 2026</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill">
+          <span class="muted">Прогресс:</span>
+          <strong id="header-progress-text" class="mono">0%</strong>
+          <div class="progress-track"><div id="header-progress-bar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <button id="theme-toggle" class="btn" title="Переключить тему">🌓 Тема</button>
+        <button onclick="window.print()" class="btn" title="Печать или сохранение в PDF">🖨️ PDF</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Разделы справочника">
+      <button role="tab" aria-selected="true" data-tab="overview" class="tab-btn">📋 Обзор и билет</button>
+      <button role="tab" aria-selected="false" data-tab="theory" class="tab-btn">📖 Теория (10)</button>
+      <button role="tab" aria-selected="false" data-tab="formulas" class="tab-btn">🧮 Формулы и таблицы</button>
+      <button role="tab" aria-selected="false" data-tab="elements" class="tab-btn">⚛️ Элементы (32)</button>
+      <button role="tab" aria-selected="false" data-tab="problems" class="tab-btn">✏️ Задачи (54)</button>
+      <button role="tab" aria-selected="false" data-tab="tests" class="tab-btn">✅ Тесты (132)</button>
+      <button role="tab" aria-selected="false" data-tab="cards" class="tab-btn">🃏 Карточки (42)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel stack">
+    <div class="grid-4">
+      <div class="card">
+        <div class="metric-label">Формат и время</div>
+        <div class="metric-val">Письменно · 1,5 ч</div>
+        <div class="metric-note">3 части в каждом билете</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Порог «зачтено»</div>
+        <div class="metric-val ok">24 – 40 баллов</div>
+        <div class="metric-note">&lt; 24 — «не зачтено»</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Пройдено модулей</div>
+        <div id="ov-theory-count" class="metric-val">0 / 10</div>
+        <div class="metric-note">отмечено «изучено»</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Объём справочника</div>
+        <div class="metric-val">32 эл · 54 зад</div>
+        <div class="metric-note">132 тестов · 42 карточек</div>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <div class="row-between">
+        <h2>Структура зачётного билета (РПД 2026)</h2>
+        <span class="badge">Таблица 3.1 ФОС</span>
+      </div>
+      <div class="grid-3">
+        <div class="subcard-outline stack-sm">
+          <div class="row-between"><h3>Часть I · Тест</h3><span class="badge mono">20 б.</span></div>
+          <p class="small muted">20 вопросов × 1 балл по теоретическим основам химии. Рекомендуемое время: <strong>~25 мин</strong>.</p>
+        </div>
+        <div class="subcard-outline stack-sm">
+          <div class="row-between"><h3>Часть II · Биогенный элемент</h3><span class="badge mono">15 б.*</span></div>
+          <p class="small muted">5 пунктов: 1) положение и простое в-во, 2) эл. формула («клеточки») и с.о., 3) физ. свойства, 4) соединения и полные уравнения реакций, 5) мед.-биол. роль и препараты. Время: <strong>~30 мин</strong>.</p>
+        </div>
+        <div class="subcard-outline stack-sm">
+          <div class="row-between"><h3>Часть III · Задача</h3><span class="badge mono">10 б.</span></div>
+          <p class="small muted">Пишите «Дано», общую формулу (уже 1 б.!), подстановку с единицами измерения и вывод. Время: <strong>~25 мин</strong> + 10 мин проверка.</p>
+        </div>
+      </div>
+      <div class="alert">
+        <strong>*Расхождение в баллах самой РПД:</strong> в тексте указана 40-балльная шкала («зачтено» 24–40), а в таблице 3.1 сумма равна 20+15+10=45 (при этом подвопросы элемента суммируются как 1+1+1+4+3=10). Точную разбалловку уточните у преподавателя.
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <div class="row-between">
+        <h2>План подготовки по 10 модулям РПД</h2>
+        <button id="reset-progress-btn" class="btn-link">Сбросить прогресс</button>
+      </div>
+      <div id="overview-checklist" class="grid-3"></div>
+    </div>
+
+    <details class="acc" open>
+      <summary>
+        <div>
+          <h2>Образец зачётного билета №0 (РПД, стр. 43–45)</h2>
+          <p class="xs muted">Ключ к тесту, характеристика H и решение задачи</p>
+        </div>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body stack-sm">
+        <h3>Часть I — Ключ к тесту Билета №0</h3>
+        <div class="ticket-key-grid">
+          <div class="key-chip">1: <strong>б</strong> (эндо↑, экзо↓)</div>
+          <div class="key-chip">2: <strong>в</strong> (↓ T)</div>
+          <div class="key-chip">3: <strong>а, в</strong> (конц.)</div>
+          <div class="key-chip">4: <strong>в</strong> (−292 кДж)</div>
+          <div class="key-chip">5: <strong>в</strong> (ln2 / k)</div>
+          <div class="key-chip">6: <strong>б</strong> (n/m<sub>р-ля</sub>)</div>
+          <div class="key-chip">7: <strong>а</strong> (HCl)</div>
+          <div class="key-chip">8: <strong>а</strong> (3 моль/л)</div>
+          <div class="key-chip">9: <strong>а</strong> (NH₃)</div>
+          <div class="key-chip">10: <strong>б</strong> (пониж.)</div>
+          <div class="key-chip">11: <strong>б</strong> (восст.)</div>
+          <div class="key-chip">12: <strong>а</strong> (MnO₂)</div>
+          <div class="key-chip">13: <strong>б</strong> (−1)</div>
+          <div class="key-chip">14: <strong>а</strong> (компл. к-та)</div>
+          <div class="key-chip">15: <strong>6</strong> (2+)</div>
+          <div class="key-chip">16: <strong>г</strong> (SO₄²⁻, H₂O)</div>
+          <div class="key-chip">17: <strong>а</strong> (длина цепи)</div>
+          <div class="key-chip">18: <strong>в</strong> (выше)</div>
+          <div class="key-chip">19: <strong>а</strong> (солюбил.)</div>
+          <div class="key-chip">20: <strong>г</strong> (ультрамикр.)</div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard-outline small">
+            <h3>Часть II — Водород (H)</h3>
+            <p class="muted" style="margin-top:4px">1) 1 пер., IA (VIIA) гр., Z=1; H₂. 2) 1s¹; с.о. −1, 0, +1. 3) Газ без цвета и запаха, малорастворим в воде. 4) H₂O, H₂O₂, HCl; <code>2Na⁰+H₂⁰→2Na⁺H⁻</code> (окисл.), <code>H₂⁰+Cl₂⁰→2H⁺Cl⁻</code> (восст.). 5) Органоген (~10%), вода, pH, НАДН; препараты: 3% H₂O₂, HCl разв.</p>
+          </div>
+          <div class="subcard-outline small">
+            <h3>Часть III — Адсорбция CH₃COOH</h3>
+            <p class="muted" style="margin-top:4px">V = 50 мл = <strong>0,05 л</strong>, C₀ = 0,1 M, m = 2 г; V<sub>ф</sub> = 10 мл, V(KOH) = 15 мл, C(KOH) = 0,05 M.<br>1) C<sub>р</sub> = (0,05·15)/10 = <strong>0,075 M</strong>.<br>2) Г = (0,1−0,075)·0,05/2 = <strong>6,25·10⁻⁴ моль/г</strong> (= 0,625 ммоль/г).</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="card stack-sm">
+      <h2>⚠️ Опечатки, найденные в исходных файлах (сверено расчётом!)</h2>
+      <ul class="tight small muted">
+        <li><strong>РПД, задача №5 (стр. 33):</strong> в строке ответа C<sub>исх</sub>(N₂O₄) = 0,025 M вместо <strong>0,065 M</strong>.</li>
+        <li><strong>РПД, задача №7 (стр. 34, ¹³¹I):</strong> пропущено 10⁻² в показателе экспоненты, но ответ верный (0,001486 г; 7,43%).</li>
+        <li><strong>РПД, задача №10 (стр. 35, мочевина):</strong> забыто умножение на K<sub>к</sub> = 1,86 → верно Δt = <strong>0,775°C</strong> (t<sub>зам</sub> = −0,78°C), а не 0,42°C!</li>
+        <li><strong>РПД, задача №16 (стр. 37, HCOONa):</strong> написано h = √(K<sub>h</sub>·C) вместо <strong>√(K<sub>h</sub>/C)</strong> = 5,31·10⁻⁵ (0,0053%).</li>
+        <li><strong>РПД, задача №21 (стр. 40, [Ag(NH₃)₂]⁺):</strong> в условии 9,3·10⁻⁸, в решении подставлено 9,3·10⁻⁷.</li>
+        <li><strong>РПД, задача №24 / Билет №0:</strong> написано «50 мл = 0,005 л», верно <strong>0,05 л</strong> (итог 6,25·10⁻⁴ моль/г).</li>
+        <li><strong>РПД, задача №26 (стр. 42, Fe(OH)₃):</strong> 1/0,208 ммоль⁻¹ = <strong>4,8 л/ммоль</strong> (= 4800 л/моль), а не 4,8 л/моль.</li>
+        <li><strong>РПД, задача №27 (стр. 42, BaCl₂):</strong> написано «0,27 мл», но 0,026 / (0,1−0,026) = <strong>0,351 л = 351 мл</strong>!</li>
+        <li><strong>zadachi №26 (альбумин):</strong> ΔS = −5,85 <em>кДж</em> вместо <strong>Дж/(моль·К)</strong>.</li>
+        <li><strong>Testy_khimia.pdf:</strong> ед. σ в СИ — <strong>Н/м (Дж/м²)</strong>; в 2.3 №15 перед lg(соль/к-та) должен быть <strong>+</strong>; в 2.4 №13 фторирование <em>уменьшает</em> K<sub>s</sub>; в 3.3 №39 норма фтора в воде 1 <strong>мг/л</strong>, а не 1 г/мл.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 2: THEORY -->
+  <section id="tab-theory" class="tab-panel hidden stack">
+    <div class="toolbar">
+      <div class="grow"><input id="theory-search" type="search" placeholder="Поиск по темам, терминам, законам (слюна, привыкание, Гесс, ТБ, ЖМКО...)" /></div>
+      <div class="row">
+        <button id="theory-expand-all" class="btn">Развернуть все</button>
+        <button id="theory-collapse-all" class="btn">Свернуть все</button>
+      </div>
+    </div>
+    <div id="theory-container" class="stack-sm"></div>
+  </section>
+
+  <!-- TAB 3: FORMULAS -->
+  <section id="tab-formulas" class="tab-panel hidden stack">
+    <div class="row" id="formula-filters"></div>
+    <div id="formulas-container" class="grid-2"></div>
+
+    <div class="grid-2">
+      <div class="card stack-sm">
+        <h3>Восстановление KMnO₄ в разных средах</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Среда</th><th>Продукт</th><th>Окраска</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Кислая (H₂SO₄)</strong></td><td class="mono">Mn²⁺ (+2), +5ē</td><td>Обесцвечивание</td></tr>
+            <tr><td><strong>Нейтральная (H₂O)</strong></td><td class="mono">MnO₂↓ (+4), +3ē</td><td>Бурый осадок</td></tr>
+            <tr><td><strong>Щелочная (KOH)</strong></td><td class="mono">MnO₄²⁻ (+6), +1ē</td><td>Зелёный р-р</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card stack-sm">
+        <h3>Окраска индикаторов</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Индикатор</th><th>Кислая</th><th>Нейтр.</th><th>Щелочная</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Лакмус</strong></td><td>Красный</td><td>Фиолет.</td><td>Синий</td></tr>
+            <tr><td><strong>Метилоранж</strong></td><td>Красный (&lt;3,1)</td><td>Оранж.</td><td>Жёлтый (&gt;4,4)</td></tr>
+            <tr><td><strong>Фенолфталеин</strong></td><td>Бесцветный</td><td>Бесцветн.</td><td>Малиновый (&gt;8,2)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card stack-sm">
+        <h3>Справочные константы для задач</h3>
+        <div class="grid-2 xs">
+          <div class="subcard"><code>R</code> = 8,314 Дж/(моль·К)</div>
+          <div class="subcard"><code>K<sub>w</sub></code> (25°C) = 1,0·10⁻¹⁴</div>
+          <div class="subcard"><code>K<sub>к</sub>(H₂O)</code> = 1,86 К·кг/моль</div>
+          <div class="subcard"><code>K<sub>э</sub>(H₂O)</code> = 0,52 К·кг/моль</div>
+          <div class="subcard"><code>σ(H₂O)</code> (20°C) = 72,8 мН/м</div>
+          <div class="subcard"><code>π<sub>плазмы</sub></code> ≈ 740–780 кПа</div>
+          <div class="subcard"><code>k<sub>б</sub>=k<sub>у</sub></code> = 4,1 ккал/г</div>
+          <div class="subcard"><code>k<sub>ж</sub></code> = 9,2 ккал/г</div>
+          <div class="subcard"><code>pH крови</code> = 7,35–7,45</div>
+          <div class="subcard"><code>T</code> = t(°C) + 273,15</div>
+        </div>
+      </div>
+      <div class="card stack-sm">
+        <h3>Металлоферменты и биокомплексы</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Биокомплекс</th><th>Ион</th><th>Функция</th></tr></thead>
+          <tbody>
+            <tr><td>Гемоглобин, миоглобин</td><td class="mono">Fe²⁺ (N₄)</td><td>Перенос O₂</td></tr>
+            <tr><td>Каталаза, цитохромы</td><td class="mono">Fe²⁺/Fe³⁺</td><td>2H₂O₂→2H₂O+O₂; ЭТЦ</td></tr>
+            <tr><td>Хлорофилл</td><td class="mono">Mg²⁺ (N₄)</td><td>Фотосинтез</td></tr>
+            <tr><td>Витамин B₁₂</td><td class="mono">Co³⁺</td><td>Кроветворение</td></tr>
+            <tr><td>Карбоангидраза</td><td class="mono">Zn²⁺</td><td>CO₂+H₂O↔H₂CO₃</td></tr>
+            <tr><td>Карбоксипептидаза</td><td class="mono">Zn²⁺</td><td>Гидролиз пептидов</td></tr>
+            <tr><td>СОД</td><td class="mono">Cu/Zn (Mn)</td><td>Обезвр. O₂•⁻</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <h3>🧭 Какую формулу выбрать по тексту задачи?</h3>
+      <p class="xs muted">Быстрый определитель: нашли фразу в условии билета → сразу берёте нужную формулу.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Фраза / что дано в задаче</th><th>Какую формулу применять</th></tr></thead>
+        <tbody id="triggers-body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card stack-sm">
+        <h3>⚠️ Перевод единиц и главные ловушки</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Величина</th><th>Правильно</th><th>Ловушка</th></tr></thead>
+          <tbody id="traps-body"></tbody>
+        </table></div>
+      </div>
+      <div class="card stack-sm">
+        <h3>⚡ Роли веществ в ОВР (подсказка для тестов)</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Роль</th><th>Признак</th><th>Примеры из билетов</th></tr></thead>
+          <tbody id="ovp-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <h3>Качественные реакции ионов (к лабораторной №9)</h3>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Ион / в-во</th><th>Реагент</th><th>Признак реакции</th></tr></thead>
+        <tbody id="qual-body"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ELEMENTS -->
+  <section id="tab-elements" class="tab-panel hidden stack">
+    <div class="card small muted">
+      <strong>План характеристики элемента на зачёте (РПД, стр. 28–29):</strong>
+      (1) Положение в ПС и формула простого в-ва · (2) Электронная и электронно-графическая формула («клеточки»), характерные с.о. · (3) Физические свойства · (4) Важнейшие соединения и <strong>уравненные реакции</strong> (ОВР, амфотерность, комплексы) · (5) Медико-биологическая роль, патологии и лекарственные препараты.
+    </div>
+    <div class="toolbar">
+      <div class="row grow" id="element-filters"></div>
+      <div style="min-width:250px"><input id="element-search" type="search" placeholder="Поиск элемента, препарата..." /></div>
+    </div>
+    <div id="elements-grid" class="grid-2"></div>
+
+    <div class="card stack-sm">
+      <h3>Дополнительные элементы из zadachi_khimia.docx и тестов</h3>
+      <div class="tbl-wrap"><table class="tbl" style="min-width:620px">
+        <thead><tr><th>Элемент</th><th>ПС / блок / с.о.</th><th>Соединения и свойства</th><th>Мед.-биол. роль / препараты</th></tr></thead>
+        <tbody id="extra-elements-body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card stack-sm">
+      <h3>Теория ЖМКО (Пирсон) — механизм токсичности тяжёлых металлов</h3>
+      <p class="small muted">Жёсткие кислоты (КО) прочнее связывают жёсткие основания (лиганды), мягкие — мягкие.</p>
+      <div class="grid-3 small">
+        <div class="subcard-outline">
+          <strong style="color:var(--primary)">Жёсткие</strong><br>
+          КО: H⁺, Na⁺, K⁺, Mg²⁺, Ca²⁺, Al³⁺, Cr³⁺, Fe³⁺, Be²⁺<br>
+          Лиганды (<strong>O, F</strong>): H₂O, OH⁻, F⁻, SO₄²⁻, PO₄³⁻, CO₃²⁻, –COO⁻
+        </div>
+        <div class="subcard-outline">
+          <strong style="color:var(--warning)">Промежуточные</strong><br>
+          КО: Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺, Zn²⁺, Pb²⁺, Bi³⁺, Mn²⁺<br>
+          Лиганды (<strong>N</strong>): NH₃, амины, имидазол, NO₂⁻, Br⁻
+        </div>
+        <div class="subcard-outline">
+          <strong style="color:var(--error)">Мягкие</strong><br>
+          КО: Cu⁺, Ag⁺, Au⁺, Hg²⁺, Cd²⁺, Pt²⁺, As³⁺<br>
+          Лиганды (<strong>S, I, C</strong>): –SH, S²⁻, I⁻, CN⁻, CO, S₂O₃²⁻
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PROBLEMS -->
+  <section id="tab-problems" class="tab-panel hidden stack">
+    <div class="toolbar">
+      <div class="grow"><input id="problem-search" type="search" placeholder="Поиск по условию (глюкоза, мочевина, HCOONa, BaCl₂, AgI...)" /></div>
+      <div class="row">
+        <button id="prob-expand-all" class="btn">Показать все решения</button>
+        <button id="prob-collapse-all" class="btn">Скрыть решения</button>
+      </div>
+    </div>
+    <div class="row" id="problem-filters"></div>
+    <div id="problems-list" class="stack-sm"></div>
+  </section>
+
+  <!-- TAB 6: TESTS -->
+  <section id="tab-tests" class="tab-panel hidden stack">
+    <div class="card stack-sm">
+      <div class="row-between">
+        <div>
+          <h2>Интерактивный тренажёр тестов</h2>
+          <p class="xs muted">Билет №0, РПД 3.3, задания ФОС и полная выборка по всем 4 частям Testy_khimia.pdf</p>
+        </div>
+        <div class="row">
+          <span class="badge mono">Счёт: <strong id="quiz-score">0</strong> / <strong id="quiz-answered">0</strong></span>
+          <button id="quiz-reset" class="btn">Сброс</button>
+        </div>
+      </div>
+      <div class="row" id="quiz-filters"></div>
+      <div class="row">
+        <button id="quiz-sim-btn" class="btn btn-primary">🎲 Симулятор зачёта (20 случайных)</button>
+        <button id="quiz-errors-btn" class="btn btn-warning">❗ Только мои ошибки (<span id="quiz-err-count">0</span>)</button>
+        <span id="quiz-showing" class="xs muted"></span>
+      </div>
+    </div>
+    <div id="quiz-list" class="stack-sm"></div>
+  </section>
+
+  <!-- TAB 7: FLASHCARDS -->
+  <section id="tab-cards" class="tab-panel hidden stack">
+    <div class="card row-between">
+      <div class="row" id="card-filters"></div>
+      <div class="row">
+        <span class="xs muted mono">Выучено: <strong id="card-known-count" class="ok-txt">0</strong> / <strong id="card-total-count">0</strong></span>
+        <button id="card-shuffle" class="btn">🔀 Перемешать</button>
+      </div>
+    </div>
+    <div class="fc-wrap">
+      <div class="center xs muted mono" id="card-position">Карточка 1 из 1</div>
+      <div id="flashcard-stage" class="fc-stage">
+        <div class="fc-inner">
+          <div class="fc-face">
+            <div class="row-between xs muted"><span id="card-cat" class="badge"></span><span>Нажмите, чтобы перевернуть</span></div>
+            <div id="card-front" class="fc-front-txt"></div>
+            <div id="card-status-badge" class="center xs" style="min-height:16px"></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="row-between xs muted"><span>Ответ</span><span>Нажмите, чтобы вернуть</span></div>
+            <div id="card-back" class="fc-back-txt"></div>
+            <div id="card-hint" class="center xs muted"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button id="card-prev" class="btn">← Назад</button>
+        <button id="card-repeat" class="btn btn-warning">🔁 Повторить</button>
+        <button id="card-know" class="btn btn-success">✅ Знаю</button>
+        <button id="card-next" class="btn">Далее →</button>
+      </div>
+      <p class="center xs muted">Клавиатура: <code>Пробел</code> — перевернуть, <code>←</code> / <code>→</code> — навигация</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="no-print">
+  Составлено по материалам курса «Химия», 31.05.01 Лечебное дело (ОГУ им. И.С. Тургенева): РПД 2026, пособие Юшковой Е.И. и Саушкиной Е.А. «Тестовые задания по химии» (2017) и zadachi_khimia.docx.
+</footer>
+
+<script>
+const THEORY_MODULES = [{"id": "m1", "num": "1", "title": "Термодинамика, биоэнергетика и химическое равновесие", "rpdRef": "РПД 1.1–1.13 · zadachi 2.1–2.7", "tags": "термодинамика система открытая закрытая изолированная стационарное равновесное энтальпия энтропия гиббс гесс калорийность ле-шателье гомеостаз изотерма изобара третий закон необратимые", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> термодинамика отвечает на два вопроса — <strong>сколько энергии выделится или поглотится</strong> (ΔH) и <strong>пойдёт ли реакция сама собой</strong> (ΔG). Химическое равновесие — это «канат», который при внешнем воздействии всегда тянется в сторону, чтобы это воздействие ослабить (принцип Ле-Шателье).</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Типы систем (легко запомнить на образах)</h3>\n      <ul class=\"tight\">\n        <li><strong>Термодинамическая система</strong> — объект из большого числа частиц, отделённый реальной или воображаемой границей от среды.</li>\n        <li><strong>Изолированная</strong> — <em>идеальный термос</em>: нет обмена ни веществом, ни энергией.</li>\n        <li><strong>Закрытая</strong> — <em>запаянная горячая ампула</em>: тепло уходит, но вещество внутри.</li>\n        <li><strong>Открытая</strong> — <em>живой организм</em>: обмен и веществом, и энергией.</li>\n        <li><strong>Гомогенная</strong> (1 фаза: воздух, р-р NaCl) vs <strong>гетерогенная</strong> (≥2 фаз: кровь, молоко, лёд+вода).</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Состояния, процессы и параметры</h3>\n      <ul class=\"tight\">\n        <li><strong>Равновесное</strong> (<em>пруд</em>): свойства постоянны, <em>потоков вещества и энергии нет</em>.</li>\n        <li><strong>Стационарное</strong> (<em>ванна с открытым краном и сливом = живая клетка!</em>): свойства постоянны <em>при непрерывных потоках</em> вещества и энергии.</li>\n        <li><strong>Гомеостаз</strong> — динамическое постоянство внутренней среды организма.</li>\n        <li><strong>Изотермический</strong> (ΔT = 0), <strong>изобарный</strong> (ΔP = 0 — условия организма!), <strong>изохорный</strong> (ΔV = 0).</li>\n        <li><strong>Интенсивные</strong> параметры не зависят от массы (T, P, ρ, C); <strong>экстенсивные</strong> — зависят (m, V, U, H, S, G).</li>\n      </ul>\n    </div>\n  </div>\n  <div class=\"subcard-outline stack-sm\">\n    <h3>Три начала термодинамики и закон Гесса</h3>\n    <ul class=\"tight\">\n      <li><strong>1-й закон:</strong> подведённая теплота идёт на нагрев/изменение внутренней энергии и работу: <code>Q = ΔU + A</code> (или <code>ΔU = Q − A</code>). Функции состояния (U, H, S, G) не зависят от пути; Q и A — зависят.</li>\n      <li><strong>Энтальпия H:</strong> при P = const <code>Q<sub>p</sub> = ΔH</code>. <strong>Экзотермическая</strong> реакция (греет, выделяет тепло): <code>ΔH &lt; 0</code> (+Q). <strong>Эндотермическая</strong> (охлаждает, поглощает тепло): <code>ΔH &gt; 0</code> (−Q). Стандарт: 298 К (25°C), 101,3 кПа. Прибор — <strong>калориметр</strong>.</li>\n      <li><strong>Закон Гесса:</strong> тепловой эффект не зависит от промежуточных стадий.\n        <br>→ По энтальпиям образования: <code>ΔH°<sub>р</sub> = ΣνΔH°<sub>обр</sub>(прод) − ΣνΔH°<sub>обр</sub>(исх)</code>.\n        <br>→ По энтальпиям сгорания: <code>ΔH°<sub>р</sub> = ΣνΔH°<sub>сгор</sub>(исх) − ΣνΔH°<sub>сгор</sub>(прод)</code>.</li>\n      <li><strong>Калорийность пищи:</strong> белки и углеводы — <strong>4,1 ккал/г</strong>, жиры — <strong>9,2 ккал/г</strong>.</li>\n      <li><strong>2-й закон:</strong> энтропия S — <em>мера беспорядка</em> (газ &gt; жидкость &gt; кристалл): <code>dS ≥ δQ/T</code>. Термодинамический <strong>КПД всегда &lt; 100%</strong>.</li>\n      <li><strong>3-й закон термодинамики (Нернст):</strong> энтропия идеального кристалла при T → 0 К равна нулю (строго применим к <em>идеальным кристаллам</em>).</li>\n    </ul>\n  </div>\n  <div class=\"subcard-outline stack-sm\">\n    <h3>Энергия Гиббса (ΔG), сопряжение и Ле-Шателье</h3>\n    <p><code>ΔG = ΔH − TΔS</code> (P, T = const): <code>ΔG &lt; 0</code> — реакция идёт сама (<strong>экзергоническая</strong>, катаболизм); <code>ΔG &gt; 0</code> — не идёт сама (<strong>эндергоническая</strong>, анаболизм); <code>ΔG = 0</code> — равновесие. В клетке эндергонический синтез белка идёт за счёт <strong>энергетического сопряжения</strong> с гидролизом АТФ (ΔG°′ ≈ −30,5 кДж/моль), чтобы сумма ΔG была &lt; 0.</p>\n    <p><strong>Константа равновесия K:</strong> <code>ΔG° = −RT ln K</code> — зависит <em>только от природы веществ и T</em>! <strong>Правило фаз Гиббса:</strong> <code>С = К − Ф + 2</code>.</p>\n    <div class=\"ex-box\"><strong>📌 Мини-пример (Ле-Шателье):</strong> <code>2SO₂(г) + O₂(г) ↔ 2SO₃(г), ΔH &lt; 0</code>.<br>• <strong>Повысили P:</strong> слева 3 моль газа, справа 2 → сместится <strong>вправо</strong> (где меньше моль газа).<br>• <strong>Повысили T:</strong> реакция экзо (ΔH &lt; 0) → сместится <strong>влево</strong> (в эндо-направление).<br>• <strong>Добавили катализатор:</strong> <strong>не сместится</strong> (просто быстрее придёт в равновесие!).</div>\n  </div>\n</div>"}, {"id": "m2", "num": "2", "title": "Химическая кинетика, катализ и стабильность лекарств", "rpdRef": "РПД 2.1–2.8 · zadachi 3.1–3.7", "tags": "кинетика скорость порядок молекулярность период полупревращения вант-гофф аррениус энергия активации катализ ферменты михаэлис-ментен фармакокинетика лекарства", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> кинетика отвечает на вопрос <strong>«как быстро»</strong> идёт реакция и как её ускорить (концентрация, температура, катализатор).</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Скорость, порядок и молекулярность</h3>\n      <ul class=\"tight\">\n        <li><strong>Средняя скорость:</strong> <code>v<sub>ср</sub> = ±ΔC/Δτ</code>; <strong>истинная:</strong> <code>v = ±dC/dτ</code>. Ед.: <strong>моль/(л·с)</strong>.</li>\n        <li><strong>ЗДМ:</strong> <code>v = k·[A]<sup>m</sup>[B]<sup>n</sup></code> (твёрдые в-ва и избыток растворителя <em>не входят</em>!).</li>\n        <li><strong>Порядок реакции</strong> = <code>m + n</code> (находится опытом!). <strong>Молекулярность</strong> — число частиц в одном <em>элементарном</em> акте (1, 2, редко 3).</li>\n        <li>Гидролиз этилацетата/сахарозы в избытке воды — <strong>бимолекулярная, псевдопервого порядка</strong>.</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Сложные реакции и τ<sub>0,5</sub></h3>\n      <ul class=\"tight\">\n        <li><strong>Последовательные:</strong> A → B → C (скорость задаёт <em>лимитирующая</em> — самая медленная стадия).</li>\n        <li><strong>Параллельные:</strong> A → B и A → C. <strong>Сопряжённые:</strong> одна запускает другую.</li>\n        <li><strong>Цепные:</strong> цикл элементарных актов со свободными радикалами (зарождение, развитие, обрыв цепи).</li>\n        <li><strong>τ<sub>0,5</sub>:</strong> 0 пор. — <code>C<sub>0</sub>/(2k)</code>; 1 пор. — <code>ln2/k ≈ 0,693/k</code> (радиоакт. распад — не зависит от C₀!); 2 пор. — <code>1/(k·C<sub>0</sub>)</code>.</li>\n      </ul>\n    </div>\n  </div>\n  \n<div class=\"svg-box\">\n  <svg viewBox=\"0 0 460 195\" width=\"460\" height=\"195\" role=\"img\" aria-label=\"Энергетический профиль реакции с катализатором и без\">\n    <defs>\n      <marker id=\"arr-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n        <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\"/>\n      </marker>\n    </defs>\n    <!-- Axes -->\n    <line x1=\"42\" y1=\"165\" x2=\"435\" y2=\"165\" stroke=\"var(--muted)\" stroke-width=\"1.5\" marker-end=\"url(#arr-k)\"/>\n    <line x1=\"42\" y1=\"165\" x2=\"42\" y2=\"18\" stroke=\"var(--muted)\" stroke-width=\"1.5\" marker-end=\"url(#arr-k)\"/>\n    <text x=\"16\" y=\"30\" font-size=\"12\" fill=\"var(--fg)\" font-weight=\"700\">E</text>\n    <text x=\"330\" y=\"185\" font-size=\"12\" fill=\"var(--muted)\">Ход реакции →</text>\n    <!-- Reactants & Products dashed levels -->\n    <line x1=\"42\" y1=\"106\" x2=\"365\" y2=\"106\" stroke=\"var(--border)\" stroke-dasharray=\"4,4\"/>\n    <line x1=\"295\" y1=\"138\" x2=\"415\" y2=\"138\" stroke=\"var(--border)\" stroke-dasharray=\"4,4\"/>\n    <!-- Without catalyst -->\n    <path d=\"M 60 106 C 125 106, 155 28, 205 28 C 255 28, 290 138, 395 138\" fill=\"none\" stroke=\"var(--error)\" stroke-width=\"2.5\"/>\n    <!-- With catalyst -->\n    <path d=\"M 60 106 C 120 106, 160 68, 205 68 C 250 68, 295 138, 395 138\" fill=\"none\" stroke=\"var(--success)\" stroke-width=\"2.5\" stroke-dasharray=\"6,3\"/>\n    <!-- Labels -->\n    <text x=\"58\" y=\"98\" font-size=\"12\" fill=\"var(--fg)\" font-weight=\"600\">Реагенты</text>\n    <text x=\"342\" y=\"154\" font-size=\"12\" fill=\"var(--fg)\" font-weight=\"600\">Продукты</text>\n    <!-- Ea arrows -->\n    <line x1=\"185\" y1=\"106\" x2=\"185\" y2=\"30\" stroke=\"var(--error)\" stroke-width=\"1.5\" marker-end=\"url(#arr-k)\"/>\n    <text x=\"150\" y=\"45\" font-size=\"12\" fill=\"var(--error)\" font-weight=\"700\">Eₐ</text>\n    <line x1=\"222\" y1=\"106\" x2=\"222\" y2=\"70\" stroke=\"var(--success)\" stroke-width=\"1.5\" marker-end=\"url(#arr-k)\"/>\n    <text x=\"230\" y=\"76\" font-size=\"12\" fill=\"var(--success)\" font-weight=\"700\">Eₐ′</text>\n    <!-- Delta H -->\n    <line x1=\"322\" y1=\"106\" x2=\"322\" y2=\"136\" stroke=\"var(--primary)\" stroke-width=\"2\" marker-end=\"url(#arr-k)\"/>\n    <text x=\"330\" y=\"125\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"700\">ΔH &lt; 0</text>\n    <!-- Legend -->\n    <line x1=\"270\" y1=\"22\" x2=\"294\" y2=\"22\" stroke=\"var(--error)\" stroke-width=\"2.5\"/>\n    <text x=\"300\" y=\"26\" font-size=\"11.5\" fill=\"var(--fg)\">без катализатора</text>\n    <line x1=\"270\" y1=\"40\" x2=\"294\" y2=\"40\" stroke=\"var(--success)\" stroke-width=\"2.5\" stroke-dasharray=\"6,3\"/>\n    <text x=\"300\" y=\"44\" font-size=\"11.5\" fill=\"var(--fg)\">с катализатором</text>\n  </svg>\n  <div class=\"svg-cap\">Катализатор снижает барьер активации (Eₐ → Eₐ′), но <strong>не меняет ΔH</strong> и <strong>не смещает равновесие</strong>!</div>\n</div>\n\n  <div class=\"subcard-outline stack-sm\">\n    <h3>Температура, Аррениус и ферментативный катализ</h3>\n    <ul class=\"tight\">\n      <li><strong>Правило Вант-Гоффа:</strong> <code>v<sub>2</sub>/v<sub>1</sub> = γ<sup>(t<sub>2</sub>−t<sub>1</sub>)/10</sup></code> (γ = 2–4; в живых системах работает лишь до ~40–45°C, выше белки-ферменты денатурируют).</li>\n      <li><strong>Уравнение Аррениуса:</strong> <code>k = A·e<sup>−E<sub>a</sub>/(RT)</sup></code>. Чем <em>выше E<sub>a</sub></em> (гора на графике выше!), тем <em>медленнее</em> реакция! Стерический фактор учитывает нужный угол столкновения молекул.</li>\n      <li><strong>Катализатор</strong> снижает E<sub>a</sub>, ускоряет обе реакции одинаково, <em>не расходуется</em>, <em>не смещает равновесие</em>, обладает селективностью. <strong>Ингибиторы</strong> замедляют; <strong>промоторы</strong> усиливают катализатор.</li>\n      <li><strong>Ферментативный (микрогетерогенный) катализ:</strong> сверхвысокая специфичность, мягкие условия (37°C, pH≈7). <strong>Уравнение Михаэлиса–Ментен:</strong> <code>v = V<sub>max</sub>·[S]/(K<sub>M</sub> + [S])</code> (при [S] = K<sub>M</sub> скорость равна половине максимальной!).</li>\n    </ul>\n    <div class=\"ex-box\"><strong>📌 Мини-пример (Вант-Гофф):</strong> при γ = 2 нагрели раствор с 20°C до 50°C (Δt = 30°C → 3 десятка). Скорость вырастет в 2³ = <strong>8 раз</strong>. Если охладили — во столько же раз упадёт!</div>\n  </div>\n  <div class=\"subcard-outline\">\n    <h3>Фармакокинетика и стабильность лекарств</h3>\n    <p><strong>Фармакокинетика</strong> — раздел фармакологии о путях введения, всасывании, распределении, депонировании, метаболизме и выведении лекарств. <strong>Физические факторы, портящие лекарства:</strong> температура, свет (УФ), влажность, воздух (O₂, CO₂), мех. воздействия, материал упаковки.</p>\n  </div>\n</div>"}, {"id": "m3", "num": "3", "title": "Вода, растворы, коллигативные свойства и слюна", "rpdRef": "РПД 3.1–3.7 · zadachi 4.1–4.9", "tags": "растворы вода водородные связи сеченов генри дальтон высаливание концентрации молярная моляльная титр рауль криоскопия эбулиоскопия осмос вант-гофф онкотическое плазмолиз цитолиз гемолиз слюна дебай хюккель оствальд", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> коллигативным свойствам (осмос, t<sub>зам</sub>, t<sub>кип</sub>) <em>всё равно, ЧТО</em> растворено — важно только <strong>СКОЛЬКО частиц</strong> плавает! Поэтому 1 молекула NaCl даёт ~2 частицы (i ≈ 2), а 1 молекула глюкозы — только 1 (i = 1).</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Вода, растворимость и газы</h3>\n      <ul class=\"tight\">\n        <li><strong>Раствор</strong> — гомогенная система переменного состава (≥2 в-в). <em>Соляная (HCl), плавиковая (HF) и сероводородная (H₂S) — р-ры газов; чистая ортофосфорная кислота H₃PO₄ — твёрдое вещество (не р-р!).</em></li>\n        <li><strong>Уникальность воды:</strong> полярность, угол 104,5°, <strong>водородные связи</strong> (ассоциаты), высокая теплоёмкость и ε ≈ 81. Растворяет в-ва с <strong>ионной</strong> и <strong>ковалентной полярной</strong> связью.</li>\n        <li><strong>Твёрдые в-ва:</strong> давление почти не влияет на растворимость. <strong>Газы:</strong> ↑ при <strong>↑P</strong> (Генри–Дальтон) и <strong>↓T</strong>.</li>\n        <li><strong>Закон Сеченова (высаливание):</strong> добавление электролитов <em>снижает</em> растворимость газов в жидкостях.</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>6 концентраций (запомните различие!)</h3>\n      <ul class=\"tight\">\n        <li><strong>Массовая доля:</strong> <code>ω = m(X)/m(р-ра)</code> (в долях или %)</li>\n        <li><strong>Молярная:</strong> <code>C = n(X)/V<sub>р-ра</sub>(л)</code> — моль/л (М)</li>\n        <li><strong>Эквивалента:</strong> <code>C<sub>э</sub> = Z·C</code> — моль-экв/л (н.)</li>\n        <li><strong>Моляльная:</strong> <code>b = n(X)/m<sub>р-ля</sub>(кг)</code> — <em>на кг растворителя!</em></li>\n        <li><strong>Титр:</strong> <code>T = m(X)/V(мл)</code> — г/мл</li>\n        <li><strong>Мольная доля:</strong> <code>N = n(X)/Σn<sub>i</sub></code></li>\n        <li>Перевод <code>ω → C</code>: <code>C = (ω·ρ·1000) / M</code></li>\n      </ul>\n    </div>\n  </div>\n  \n<div class=\"svg-box\">\n  <svg viewBox=\"0 0 480 155\" width=\"480\" height=\"155\" role=\"img\" aria-label=\"Эритроцит в гипер-, изо- и гипотоническом растворе\">\n    <!-- Card 1: Hypertonic -->\n    <rect x=\"8\" y=\"8\" width=\"146\" height=\"138\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--card-border)\"/>\n    <text x=\"81\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--error)\">Гипертонический</text>\n    <text x=\"81\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">напр. 10% NaCl</text>\n    <path d=\"M55,84 Q60,72 68,78 Q78,66 88,76 Q101,70 103,84 Q108,95 96,100 Q84,111 72,102 Q58,108 55,95 Q47,89 55,84 Z\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"2\"/>\n    <text x=\"15\" y=\"92\" font-size=\"11.5\" fill=\"var(--primary)\" font-weight=\"700\">←H₂O</text>\n    <text x=\"110\" y=\"92\" font-size=\"11.5\" fill=\"var(--primary)\" font-weight=\"700\">H₂O→</text>\n    <text x=\"81\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--fg)\">Плазмолиз</text>\n    <text x=\"81\" y=\"141\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">экзоосмос (сморщ.)</text>\n\n    <!-- Card 2: Isotonic -->\n    <rect x=\"167\" y=\"8\" width=\"146\" height=\"138\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--card-border)\"/>\n    <text x=\"240\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--success)\">Изотонический</text>\n    <text x=\"240\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0,9% NaCl / 5% глюк.</text>\n    <ellipse cx=\"240\" cy=\"87\" rx=\"33\" ry=\"20\" fill=\"var(--success-soft)\" stroke=\"var(--success)\" stroke-width=\"2\"/>\n    <ellipse cx=\"240\" cy=\"87\" rx=\"14\" ry=\"7\" fill=\"var(--surface)\" stroke=\"var(--success)\" stroke-width=\"1.2\" opacity=\"0.7\"/>\n    <text x=\"240\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--fg)\">Норма (изоосмия)</text>\n    <text x=\"240\" y=\"141\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">π р-ра = π крови</text>\n\n    <!-- Card 3: Hypotonic -->\n    <rect x=\"326\" y=\"8\" width=\"146\" height=\"138\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--card-border)\"/>\n    <text x=\"399\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warning)\">Гипотонический</text>\n    <text x=\"399\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">вода / 0,1% NaCl</text>\n    <circle cx=\"399\" cy=\"91\" r=\"24\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\" stroke-width=\"2\" stroke-dasharray=\"6,2\"/>\n    <text x=\"357\" y=\"95\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"700\">→</text>\n    <text x=\"429\" y=\"95\" font-size=\"12\" fill=\"var(--primary)\" font-weight=\"700\">←</text>\n    <text x=\"399\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--primary)\" font-weight=\"700\">↓ H₂O</text>\n    <text x=\"399\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--fg)\">Цитолиз (гемолиз)</text>\n    <text x=\"399\" y=\"141\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">эндоосмос (разрыв)</text>\n  </svg>\n  <div class=\"svg-cap\">Правило-запоминалка: вода всегда идёт туда, где <strong>выше концентрация солей</strong> (в более «солёный» раствор).</div>\n</div>\n\n  <div class=\"subcard-outline stack-sm\">\n    <h3>Закон Рауля, электролиты и слюна</h3>\n    <ul class=\"tight\">\n      <li><strong>Идеальный раствор:</strong> ΔH<sub>смеш</sub> = 0, ΔV<sub>смеш</sub> = 0. Термодинамика: <code>ΔH<sub>р</sub> = ΔH<sub>кр</sub>(&gt;0) + ΔH<sub>гидр</sub>(&lt;0)</code>.</li>\n      <li><strong>Коллигативные свойства:</strong> понижение давления пара <code>(p₀−p)/p₀ = N(X)</code>, понижение t<sub>зам</sub> <code>Δt = iK<sub>к</sub>b</code>, повышение t<sub>кип</sub> <code>Δt = iK<sub>э</sub>b</code>, осмос <code>π = iCRT</code> (где <code>i = 1 + α(ν − 1)</code>).</li>\n      <li><strong>Онкотическое давление</strong> — часть π крови, создаваемая белками (альбуминами, ~2,5–3,5 кПа). Падает белок крови → <strong>отёки</strong>! <strong>Ионный гомеостаз</strong> — постоянство концентраций ионов в тканях.</li>\n      <li><strong>Теория Аррениуса</strong> (диссоциация), <strong>закон разведения Оствальда:</strong> <code>K<sub>д</sub> = α²C/(1−α) ≈ α²C</code>. Для сильных электролитов: активность <code>a = γ·C</code>, ионная сила <code>I = ½ΣC<sub>i</sub>z<sub>i</sub>²</code>, <strong>закон Дебая–Хюккеля:</strong> <code>lg γ = −0,51·z²·√I</code>.</li>\n      <li><strong>Слюна как электролит:</strong> <em>гипотонический</em> раствор (pH 6,5–7,5) с ионами <code>Na⁺, K⁺, Ca²⁺, Mg²⁺, Cl⁻, HCO₃⁻, HPO₄²⁻, SCN⁻, F⁻</code>. Буферная защита + реминерализация зубной эмали!</li>\n    </ul>\n  </div>\n</div>"}, {"id": "m4", "num": "4", "title": "Протолитические равновесия, pH, гидролиз и титриметрия", "rpdRef": "РПД 4.1–4.6 · zadachi 5–6.6", "tags": "протолитическая теория бренстед лоури льюис амфолиты автопротолиз ионное произведение воды kw ph poh гидролиз степень константа титриметрия ацидометрия алкалиметрия индикаторы лакмус метилоранж фенолфталеин тб", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами (правило цепочки для гидролиза):</strong> посмотрите, из какой кислоты и какого основания «сделана» соль. <strong>Побеждает сильный!</strong> Сильная кислота + слабое основание → кислая среда (pH &lt; 7). Сильное основание + слабая кислота → щелочная (pH &gt; 7). Оба сильные → нейтральная (pH = 7, гидролиза нет).</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Теории кислот и оснований</h3>\n      <ul class=\"tight\">\n        <li><strong>Брёнстед–Лоури (протолитическая):</strong> <em>кислота</em> — <strong>донор H⁺</strong> (HCl, H₂CO₃, NH₄⁺, H₃PO₄, H₂PO₄⁻); <em>основание</em> — <strong>акцептор H⁺</strong> (OH⁻, NH₃, Cl⁻, CO₃²⁻, PO₄³⁻); <em>амфолиты</em> — и то, и другое (H₂O, HCO₃⁻, H₂PO₄⁻, HPO₄²⁻, аминокислоты).</li>\n        <li><strong>Льюис (электронная):</strong> <em>кислота</em> — <strong>акцептор ē-пары</strong> (BF₃, AlCl₃, ионы d-металлов); <em>основание</em> — <strong>донор ē-пары</strong> (NH₃, H₂O, Cl⁻).</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Вода, pH, биожидкости и индикаторы</h3>\n      <p>Автопротолиз: <code>H₂O + H₂O ↔ H₃O⁺ + OH⁻</code>; <code>K<sub>w</sub> = [H⁺][OH⁻] = 1,0·10⁻¹⁴</code> (25°C); <code>pH + pOH = 14</code>.</p>\n      <ul class=\"tight\">\n        <li><strong>Желудок:</strong> pH 1,0–3,0 (HCl активирует пепсиноген → <em>пепсин</em>, не трипсин; для синтеза HCl нужен NaCl).</li>\n        <li><strong>Кровь:</strong> 7,35–7,45 · <strong>Слюна:</strong> 6,5–7,5 · <strong>Моча:</strong> 4,8–7,5.</li>\n        <li><strong>Индикаторы:</strong> лакмус (красн./фиол./синий), метилоранж (красн./оранж./жёлт.), фенолфталеин (бесцв./бесцв./малиновый).</li>\n      </ul>\n    </div>\n  </div>\n  <div class=\"subcard-outline stack-sm\">\n    <h3>Типы гидролиза и расчётные формулы</h3>\n    <div class=\"tbl-wrap\"><table class=\"tbl\">\n      <thead><tr><th>Тип соли</th><th>Примеры</th><th>Среда</th><th>Формула pH</th></tr></thead>\n      <tbody>\n        <tr><td>Сильн. + сильн.</td><td>NaCl, K₂SO₄, NaNO₃, CaSO₄</td><td>Нейтр. (pH = 7)</td><td class=\"mono\">pH = 7</td></tr>\n        <tr><td>Слаб. осн. + сильн. к-та (по катиону)</td><td>NH₄Cl, AlCl₃, CuSO₄, FeSO₄</td><td>Кислая (&lt; 7)</td><td class=\"mono\">7 − ½(pK<sub>b</sub> − lg C)</td></tr>\n        <tr><td>Сильн. осн. + слаб. к-та (по аниону)</td><td>CH₃COONa, Na₂CO₃, NaHCO₃, K₂SiO₃, Na₃PO₄</td><td>Щелочная (&gt; 7)</td><td class=\"mono\">7 + ½(pK<sub>a</sub> + lg C)</td></tr>\n        <tr><td>Слаб. + слаб. (по обоим)</td><td>CH₃COONH₄</td><td>По K<sub>a</sub> и K<sub>b</sub></td><td class=\"mono\">½(14 + pK<sub>a</sub> − pK<sub>b</sub>)</td></tr>\n      </tbody>\n    </table></div>\n    <p><strong>Константа и степень гидролиза:</strong> <code>K<sub>h</sub> = K<sub>w</sub>/K<sub>a</sub></code> (по аниону) или <code>K<sub>w</sub>/K<sub>b</sub></code> (по катиону); <code>h = √(K<sub>h</sub>/C)</code> (усиливается при <strong>разбавлении</strong> и <strong>нагревании</strong>!). <strong>Необратимый гидролиз:</strong> <code>Al₂(SO₄)₃ + 3Na₂CO₃ + 3H₂O → 2Al(OH)₃↓ + 3CO₂↑ + 3Na₂SO₄</code>. Кислые соли: NaH₂PO₄ → слабокислая; Na₂HPO₄, NaHCO₃ → слабощелочная. Подавление: к BiCl₃ добавляют HCl.</p>\n  </div>\n  <div class=\"subcard-outline\">\n    <h3>Титриметрия и техника безопасности (лаб. №1)</h3>\n    <p><strong>Закон эквивалентов:</strong> <code>C<sub>э1</sub>V<sub>1</sub> = C<sub>э2</sub>V<sub>2</sub></code>. <strong>Ацидометрия</strong> — титрование кислотой; <strong>алкалиметрия</strong> — щёлочью. Способы: прямое, обратное, косвенное. Физ.-хим. методы: криометрия, осмометрия, эбулиометрия, вискозиметрия, электрофорез. <strong>ТБ:</strong> халат, вытяжной шкаф для токсичных/летучих в-в, конц. H₂SO₄ лить <em>в воду</em> (не наоборот!), пролитую к-ту нейтрализовать NaHCO₃, не пипетировать ртом.</p>\n  </div>\n</div>"}, {"id": "m5", "num": "5", "title": "Буферные растворы и кислотно-основное состояние крови", "rpdRef": "РПД 5.1–5.4 · zadachi 6.2", "tags": "буфер буферный раствор емкость гендерсон хассельбах ацетатный гидрокарбонатный фосфатный белковый гемоглобиновый ацидоз алкалоз щелочной резерв кос", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> буфер — это «<strong>губка для H⁺ и OH⁻</strong>». В нём сразу живут два «дежурных»: слабая кислота (ловит щёлочь OH⁻) и её соль (ловит кислоту H⁺). Поэтому pH почти не дёргается!</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Состав и уравнение Гендерсона–Хассельбаха</h3>\n      <ul class=\"tight\">\n        <li><strong>Кислотный буфер:</strong> слабая кислота + соль с сильным осн. (<code>CH₃COOH/CH₃COONa</code>, <code>H₂CO₃/NaHCO₃</code>).<br><code>pH = pK<sub>a</sub> + lg(C<sub>соли</sub> / C<sub>кислоты</sub>)</code></li>\n        <li><strong>Основной буфер:</strong> слабое осн. + соль с сильной к-той (<code>NH₃·H₂O/NH₄Cl</code>).<br><code>pH = 14 − pK<sub>b</sub> + lg(C<sub>осн</sub> / C<sub>соли</sub>)</code></li>\n      </ul>\n      <div class=\"ex-box\" style=\"margin-top:6px\"><strong>📌 Почему при разведении pH не меняется?</strong> В формуле стоит <em>дробь</em> <code>C<sub>соли</sub>/C<sub>к</sub></code>! Разбавили в 100 раз — и числитель, и знаменатель упали в 100 раз, отношение осталось прежним. А вот <strong>буферная ёмкость B упала</strong>!</div>\n    </div>\n    <div class=\"subcard\">\n      <h3>Буферная ёмкость (B) и 4 буфера крови</h3>\n      <p><code>B = n / (z·V<sub>буф</sub>·ΔpH)</code> — максимум при соотношении компонентов <strong>1 : 1</strong> (pH = pK) и высокой концентрации.</p>\n      <ul class=\"tight\">\n        <li><strong>Гидрокарбонатный (~53%):</strong> CO₂·H₂O / HCO₃⁻ (главный в плазме, открытый: лёгкие/почки, 1:20, pK<sub>a</sub>=6,1).</li>\n        <li><strong>Гемоглобиновый (~35%):</strong> HHb/Hb⁻, HHbO₂/HbO₂⁻ (в эритроцитах).</li>\n        <li><strong>Белковый (~7%):</strong> R<sup>±</sup>/R⁻ (остатки гистидина).</li>\n        <li><strong>Фосфатный (~5%):</strong> H₂PO₄⁻/HPO₄²⁻ (внутриклет. и почки, 1:4).</li>\n        <li><strong>Ацетатного буфера в крови НЕТ!</strong></li>\n      </ul>\n    </div>\n  </div>\n  <div class=\"tip-box\"><strong>КОС крови:</strong> норма pH = <strong>7,35–7,45</strong>. <strong>Ацидоз</strong> (&lt;7,35, сдвиг в кислую сторону), <strong>алкалоз</strong> (&gt;7,45, в щелочную). <strong>Щелочной резерв крови</strong> — мл CO₂ (об.%) в расчёте на <strong>100 мл</strong> сыворотки/плазмы.</div>\n</div>"}, {"id": "m6", "num": "6", "title": "Гетерогенные и совмещённые равновесия, костная ткань", "rpdRef": "РПД 6.1–6.4 · zadachi 6.4", "tags": "гетерогенные произведение растворимости пр ks осадок одноименный ион солевой эффект апатит гидроксиапатит фторапатит изоморфизм остеотропность камни конкременты оксалаты ураты струвит совмещенные", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> <code>K<sub>s</sub></code> (ПР) — это «порог переполнения» раствора ионами. Если произведение текущих концентраций <code>П<sub>с</sub></code> перебило порог (<code>П<sub>с</sub> &gt; K<sub>s</sub></code>) — раствор не удерживает ионы, и <strong>выпадает осадок</strong>!</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Правила K<sub>s</sub> и сдвига равновесия</h3>\n      <ul class=\"tight\">\n        <li><code>K<sub>s</sub>(A<sub>m</sub>B<sub>n</sub>) = [A]<sup>m</sup>[B]<sup>n</sup></code> — чем больше K<sub>s</sub>, тем выше растворимость (при одном типе соли).</li>\n        <li>Первым выпадает осадок с <strong>наименьшим K<sub>s</sub></strong> (напр., MnCO₃ 1,8·10⁻¹¹ раньше CaCO₃ 4,8·10⁻⁹).</li>\n        <li><strong>Одноимённый ион</strong> — <em>понижает</em> растворимость (K₂SO₄ доосаждает Ca²⁺ из CaSO₄).</li>\n        <li><strong>Солевой эффект</strong> (чужой сильный электролит) — <em>повышает</em> растворимость (↑I → ↓γ).</li>\n        <li><strong>Совмещённые равновесия:</strong> растворение осадка при связывании иона в слабую к-ту (CaC₂O₄ + HCl/HNO₃) или комплекс (AgCl + 2NH₃ → [Ag(NH₃)₂]Cl).</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Кости, зубы, изоморфизм и камни</h3>\n      <ul class=\"tight\">\n        <li><strong>Гидроксиапатит:</strong> <code>Ca₅(PO₄)₃OH</code> (= Ca₁₀(PO₄)₆(OH)₂). Фтор-пасты переводят его во <strong>фторапатит</strong> <code>Ca₅(PO₄)₃F</code> (K<sub>s</sub> <em>меньше</em>, защита от кариеса!).</li>\n        <li><strong>Изоморфизм и остеотропность:</strong> замещение Ca²⁺ в кости близкими ионами — <strong>Sr²⁺ (⁹⁰Sr!), Be²⁺, Pb²⁺, Ra²⁺</strong>.</li>\n        <li><strong>Конкременты:</strong> оксалаты <code>CaC₂O₄·2H₂O</code>, фосфаты <code>Ca₃(PO₄)₂</code>, струвиты <code>NH₄MgPO₄</code>, карбонаты <code>CaCO₃</code>, ураты (соли мочевой к-ты).</li>\n        <li><strong>Антидоты осаждением:</strong> <code>MgSO₄</code> при отравлении Ba²⁺ (→ BaSO₄↓) и Pb²⁺; <code>CaCl₂</code> при отравл. оксалатами/фторидами.</li>\n      </ul>\n    </div>\n  </div>\n</div>"}, {"id": "m7", "num": "7", "title": "Комплексные соединения, биокомплексы и хелатотерапия", "rpdRef": "РПД 7.1–7.9 · zadachi 6.7–6.13", "tags": "комплекс вернер комплексообразователь лиганд дентатность хелат координационное число номенклатура цис транс изомерия цисплатин константа нестойкости лабильные инертные жмко антидоты хелатотерапия", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> комплекс — это «солнечная система»: в центре стоит ион металла со свободными «парковочными местами» (<strong>КО</strong>), вокруг него прикрепляются доноры электронных пар (<strong>лиганды</strong>). Чем <em>меньше</em> <code>K<sub>нест</sub></code>, тем крепче комплекс держится и не разваливается!</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Теория Вернера и номенклатура</h3>\n      <ul class=\"tight\">\n        <li><strong>КО</strong> — акцептор ē-пар (чаще d-металлы, реже Be²⁺, Al³⁺). <strong>Лиганд</strong> — донор ē-пар (H₂O, NH₃, Cl⁻, CN⁻).</li>\n        <li><strong>КЧ</strong> — число σ-связей с КО. <strong>Дентатность</strong> — число мест, занимаемых <em>одним</em> лигандом (ЭДТА — гексадентатный).</li>\n        <li><strong>Хелаты</strong> — циклические сверхпрочные комплексы с полидентатными лигандами.</li>\n        <li><strong>Классы:</strong> соли (K₂[CdI₄]), кислоты (H₇[P(V₂O₆)]), основания ([Ag(NH₃)₂]OH). <strong>По лигандам:</strong> аква-, аммиакаты, ацидо- (Cl⁻, I⁻, CN⁻), гидроксо-.</li>\n        <li><strong>Номенклатура:</strong> <code>K[Ag(CN)₂]</code> — дицианоаргентат(I) калия; <code>[Ni(NH₃)₆]Cl₂</code> — хлорид гексаамминникеля(II).</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Изомерия, K<sub>нест</sub> и ЖМКО</h3>\n      <ul class=\"tight\">\n        <li><strong>Цис-/транс-изомерия:</strong> в <em>цис-</em> одинаковые лиганды рядом, в <em>транс-</em> напротив. <strong>Цисплатин</strong> (<em>цис-</em>[Pt(NH₃)₂Cl₂]) — противоопухолевый препарат.</li>\n        <li><strong>Константа нестойкости:</strong> <code>K<sub>нест</sub> = [M][L]<sup>n</sup>/[ML<sub>n</sub>]</code>. Меньше K<sub>нест</sub> → <strong>прочнее</strong>! <em>Лабильные</em> быстро меняют лиганды, <em>инертные</em> — медленно.</li>\n        <li><strong>ЖМКО (Пирсон):</strong> «подобное к подобному». Жёсткие (Na⁺, K⁺, Mg²⁺, Ca²⁺, Fe³⁺, Al³⁺) ↔ <strong>O, F</strong>; мягкие токсичные (Hg²⁺, Cd²⁺, Pb²⁺, As³⁺) ↔ <strong>–SH (S)</strong> белков!</li>\n        <li><strong>Хелатотерапия:</strong> <em>унитиол, D-пеницилламин, тетацин-кальций (CaNa₂ЭДТА)</em> вытаскивают тяжёлые металлы в нетоксичный растворимый хелат.</li>\n      </ul>\n    </div>\n  </div>\n</div>"}, {"id": "m8", "num": "8", "title": "Окислительно-восстановительные (редокс) равновесия", "rpdRef": "РПД 8.1–8.8 · zadachi 6.14–6.17", "tags": "овр редокс окислитель восстановитель степень окисления диспропорционирование внутримолекулярная межмолекулярная нернст этц митохондрии глутатион оксидиметрия нитраты нитриты метгемоглобин kmno4", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Запоминалка:</strong> «<strong>О</strong>кислитель — <strong>О</strong>тбирает (принимает ē), с.о. ↓» · «<strong>В</strong>осстановитель — <strong>В</strong>ручает (отдаёт ē), с.о. ↑». В <strong>ΔE = E<sub>ox</sub> − E<sub>red</sub></strong> всегда вычитаем из большего потенциала меньший: если <strong>&gt; 0</strong>, реакция идёт!</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Типы ОВР и роли веществ</h3>\n      <ul class=\"tight\">\n        <li><strong>Только окислители</strong> (высшая с.о.): H₂SO₄(конц.), HNO₃, KMnO₄, PbO₂, H₃PO₄, P₂O₅.</li>\n        <li><strong>Только восстановители</strong> (низшая с.о.): H₂S, NH₃, PH₃, Na₃P, KI.</li>\n        <li><strong>Двойственность</strong> (промежут. с.о.): H₂O₂ (O⁻¹), HNO₂, NO₂, SO₂, Na₂SO₃.</li>\n        <li><strong>3 типа ОВР:</strong> межмолекулярные, внутримолекулярные (4HNO₃→4NO₂+2H₂O+O₂), диспропорционирования (Cl₂+H₂O↔HCl+HClO).</li>\n        <li><strong>KMnO₄ в 3 средах:</strong> кислая → <code>Mn²⁺</code> (бесцв.); нейтр. → <code>MnO₂↓</code> (бурый); щел. → <code>MnO₄²⁻</code> (зелёный).</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Нернст, ЭТЦ и токсичность окислителей</h3>\n      <ul class=\"tight\">\n        <li><strong>Уравнение Нернста:</strong> <code>E = E° + (0,059/n)·lg([Ox]/[Red])</code> (298 К).</li>\n        <li><strong>Критерий ОВР:</strong> <code>ΔE = E<sub>ox</sub> − E<sub>red</sub> &gt; 0</code> (ΔG = −nFΔE &lt; 0).</li>\n        <li><strong>Оксидиметрия</strong> — титриметрия на основе ОВР (перманганатометрия, йодометрия).</li>\n        <li><strong>ЭТЦ митохондрий:</strong> ē идут от НАДН (−0,32 В) к O₂ (+0,82 В); энергия запасается в <strong>АТФ</strong>.</li>\n        <li><strong>Глутатионовая редокс-система:</strong> <code>2GSH ↔ GS–SG + 2H⁺ + 2ē</code>.</li>\n        <li><strong>Нитраты → нитриты (NO₂⁻)</strong> окисляют Fe²⁺ гемоглобина в Fe³⁺ → <strong>метгемоглобин</strong>. Защита: СОД (O₂•⁻), каталаза (H₂O₂). Антидот KMnO₄: 3% H₂O₂ + CH₃COOH.</li>\n      </ul>\n    </div>\n  </div>\n</div>"}, {"id": "m9", "num": "9", "title": "Поверхностные явления, коллоидные растворы и ВМС", "rpdRef": "РПД 9.1–9.15, 10.1–10.8 + ВМС", "tags": "адсорбция абсорбция десорбция сорбция пав пив гиббс ленгмюр фрейндлих траубе фаянс гемосорбция иониты коллоиды золь гель мицелла пои пти гранула диффузный тиндаль ультрамикроскопия нефелометрия электрофорез электроосмос коагуляция привыкание взаимная пептизация липосомы вмс набухание иэт синерезис тиксотропия солюбилизация доннан", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> всё в коллоидной химии крутится вокруг <strong>границы раздела фаз</strong>. На границе у молекул «лишняя» энергия — система хочет её снизить: либо притянув ПАВ (<strong>адсорбция</strong>), либо слипнув мелкие частицы (<strong>коагуляция</strong>).</div>\n  <div class=\"subcard\">\n    <h3>Поверхностные явления и адсорбция</h3>\n    <p><code>ΔG<sub>пов</sub> = σ·ΔS</code>; поверхностное натяжение <strong>σ</strong> (СИ: <strong>Н/м = Дж/м²</strong>) падает при ↑T. <strong>Адсорбция</strong> — на поверхности; <strong>абсорбция</strong> — всем объёмом; <strong>десорбция</strong> — обратный процесс; <strong>капиллярная конденсация</strong> — сжижение пара в порах. <em>Физическая</em> (силы Ван-дер-Ваальса, обратима) vs <em>хемосорбция</em> (хим. связь, необратима, специфична).</p>\n    <p><strong>ПАВ</strong> (мыла, спирты, жирные и желчные к-ты) снижают σ (<code>Г &gt; 0</code>); по <strong>правилу Дюкло–Траубе</strong> +1 группа –CH₂– усиливает активность в <strong>3–3,5 раза</strong>. <strong>ПИВ</strong> (NaCl) повышают σ (<code>Г &lt; 0</code>). Ориентация ПАВ на воде (полярной головой в воду, неполярным хвостом в воздух) — принцип бислоя <strong>биомембран</strong>. <strong>Гиббс:</strong> <code>Г = −(C/RT)·(dσ/dC)</code>. <strong>Ребиндер (выравнивание полярностей):</strong> хуже растворяется → лучше адсорбируется. <strong>Панет–Фаянс:</strong> избирательная адсорбция родственного иона из избытка. <strong>Медицина:</strong> активированный уголь (большая S<sub>уд</sub>), <strong>гемосорбция</strong>, <strong>иониты</strong>.</p>\n  </div>\n  \n<div class=\"svg-box\">\n  <svg viewBox=\"0 0 460 185\" width=\"460\" height=\"185\" role=\"img\" aria-label=\"Изотерма адсорбции Ленгмюра: 3 участка\">\n    <line x1=\"48\" y1=\"152\" x2=\"432\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/>\n    <line x1=\"48\" y1=\"152\" x2=\"48\" y2=\"20\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/>\n    <text x=\"20\" y=\"34\" font-size=\"13\" font-weight=\"700\" fill=\"var(--fg)\">Г</text>\n    <text x=\"415\" y=\"170\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--fg)\">C</text>\n    <!-- Plateau dashed -->\n    <line x1=\"48\" y1=\"46\" x2=\"420\" y2=\"46\" stroke=\"var(--muted)\" stroke-dasharray=\"4,4\"/>\n    <text x=\"16\" y=\"50\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--primary)\">Г∞</text>\n    <!-- Zone dividers -->\n    <line x1=\"128\" y1=\"26\" x2=\"128\" y2=\"152\" stroke=\"var(--border)\" stroke-dasharray=\"3,3\"/>\n    <line x1=\"275\" y1=\"26\" x2=\"275\" y2=\"152\" stroke=\"var(--border)\" stroke-dasharray=\"3,3\"/>\n    <!-- Curve -->\n    <path d=\"M 48 152 L 118 82 C 165 56, 215 48, 275 47 L 418 46\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"3\"/>\n    <!-- Zone labels -->\n    <text x=\"88\" y=\"170\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--fg)\">I · Линейный</text>\n    <text x=\"88\" y=\"182\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">Г ≈ Г∞·K·C</text>\n    <text x=\"201\" y=\"170\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--fg)\">II · Фрейндлих</text>\n    <text x=\"201\" y=\"182\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">Г = k·C^(1/n)</text>\n    <text x=\"348\" y=\"170\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--fg)\">III · Плато</text>\n    <text x=\"348\" y=\"182\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">Г = Г∞ (монослой)</text>\n    <text x=\"348\" y=\"37\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--primary)\" font-weight=\"600\">Все центры заняты</text>\n  </svg>\n  <div class=\"svg-cap\">Уравнение Ленгмюра: <strong>Г = Г∞·KC / (1 + KC)</strong>. Помните порядок: сначала прямая (I), потом изгиб (II), потом плато (III)!</div>\n</div>\n\n<div class=\"svg-box\">\n  <svg viewBox=\"0 0 510 165\" width=\"510\" height=\"165\" role=\"img\" aria-label=\"Схема строения мицеллы AgI в избытке KI\">\n    <!-- Diffuse layer -->\n    <circle cx=\"135\" cy=\"82\" r=\"68\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n    <!-- Granule boundary -->\n    <circle cx=\"135\" cy=\"82\" r=\"46\" fill=\"var(--surface)\" stroke=\"var(--warning)\" stroke-width=\"2\"/>\n    <!-- Core -->\n    <circle cx=\"135\" cy=\"82\" r=\"28\" fill=\"var(--surface-2)\" stroke=\"var(--fg)\" stroke-width=\"1.5\"/>\n    <text x=\"135\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--fg)\">mAgI</text>\n    <!-- POI (I-) -->\n    <text x=\"135\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--error)\">I⁻</text>\n    <text x=\"135\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--error)\">I⁻</text>\n    <text x=\"100\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--error)\">I⁻</text>\n    <text x=\"170\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--error)\">I⁻</text>\n    <!-- Diffuse K+ -->\n    <text x=\"82\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"var(--primary)\">K⁺</text>\n    <text x=\"178\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"var(--primary)\">K⁺</text>\n    <text x=\"72\" y=\"138\" font-size=\"11\" font-weight=\"700\" fill=\"var(--primary)\">K⁺</text>\n    <text x=\"184\" y=\"138\" font-size=\"11\" font-weight=\"700\" fill=\"var(--primary)\">K⁺</text>\n    <!-- Legend on right -->\n    <rect x=\"225\" y=\"14\" width=\"275\" height=\"136\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--card-border)\"/>\n    <text x=\"240\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"var(--fg)\">Пример (избыток KI):</text>\n    <text x=\"240\" y=\"53\" font-size=\"11\" font-family=\"monospace\" font-weight=\"700\" fill=\"var(--primary)\">{[mAgI · nI⁻ · (n−x)K⁺]ˣ⁻ · xK⁺}</text>\n    <text x=\"240\" y=\"75\" font-size=\"11.5\" fill=\"var(--fg)\">• <tspan font-weight=\"700\">mAgI</tspan> — агрегат (кристалл)</text>\n    <text x=\"240\" y=\"92\" font-size=\"11.5\" fill=\"var(--error)\">• <tspan font-weight=\"700\">nI⁻</tspan> — ПОИ (из избытка KI!)</text>\n    <text x=\"240\" y=\"109\" font-size=\"11.5\" fill=\"var(--warning)\">• <tspan font-weight=\"700\">в [...]ˣ⁻</tspan> — гранула (заряд −)</text>\n    <text x=\"240\" y=\"126\" font-size=\"11.5\" fill=\"var(--primary)\">• <tspan font-weight=\"700\">xK⁺</tspan> — диффузный слой ПТИ</text>\n    <text x=\"240\" y=\"142\" font-size=\"10.8\" fill=\"var(--muted)\">Вся мицелла электронейтральна!</text>\n  </svg>\n  <div class=\"svg-cap\">Кто в избытке — тот и отдаёт свой родственный ион на роль ПОИ (правило Панета–Фаянса).</div>\n</div>\n\n  <div class=\"grid-2\">\n    <div class=\"subcard-outline\">\n      <h3>Коллоидные системы (10⁻⁹ – 10⁻⁷ м)</h3>\n      <ul class=\"tight\">\n        <li><strong>Лиофильные</strong> (обратимые) vs <strong>лиофобные</strong> (золи, необратимые).</li>\n        <li><strong>По фазам:</strong> эмульсия (ж/ж — молоко), пена (г/ж), пемза (г/т), туман/аэрозоль (ж/г), дым (т/г).</li>\n        <li><strong>Получение:</strong> диспергирование, конденсация. <strong>Очистка:</strong> диализ, электродиализ, ультрафильтрация (<strong>искусственная почка</strong>).</li>\n        <li><strong>Свойства:</strong> мол.-кинет. (броуновское движение, малое π), оптические (<strong>конус Тиндаля</strong>, <em>ультрамикроскопия</em> — форма/размер, <em>нефелометрия/турбидиметрия</em> — концентрация), электрокинет. (<strong>электрофорез</strong> — частицы, <strong>электроосмос</strong> — среда; ζ-потенциал).</li>\n        <li><strong>Коагуляция:</strong> <code>C<sub>пор</sub> = C<sub>эл</sub>V<sub>эл</sub>/(V<sub>золя</sub>+V<sub>эл</sub>)</code>; <code>КС = 1/C<sub>пор</sub></code>. <strong>Шульце–Гарди:</strong> активнее противоион с большим z (Al³⁺ &gt;&gt; Ba²⁺ &gt;&gt; K⁺). <strong>Привыкание</strong> — медленный ввод ↑ порог. <strong>Взаимная коагуляция</strong> — разнозаряженные золи. <strong>Пептизация</strong> — осадок→золь. <strong>Коллоидная защита</strong> (колларгол, протаргол). <strong>Коалесценция</strong> — слияние капель эмульсии. <strong>Липосомы</strong> — доставка лекарств.</li>\n      </ul>\n    </div>\n    <div class=\"subcard-outline\">\n      <h3>Растворы ВМС и биополимеров</h3>\n      <ul class=\"tight\">\n        <li><strong>Виды ВМС:</strong> природные (белки, крахмал, гликоген, целлюлоза), искусственные (вискоза, ацетилцеллюлоза), синтетические (ПЭ, капрон, ПВХ, ПВА).</li>\n        <li><strong>Набухание</strong> — проникновение НМС в ВМС (<em>ограниченное</em> → студень; <em>неограниченное</em> → р-р).</li>\n        <li><strong>ИЭТ</strong> — pH при заряде белка = 0 (мин. подвижности, гидратации, набухания).</li>\n        <li><strong>Высаливание</strong> — обратимое осаждение белков солями без денатурации (<strong>сыворотки для прививок</strong>!).</li>\n        <li><strong>Синерезис</strong> — старение геля со сжатием и выделением жидкости. <strong>Тиксотропия</strong> — разжижение геля при тряске. <strong>Коацервация</strong> — слияние водных оболочек без слипания частиц. <strong>Солюбилизация</strong> — проникновение в мицеллы. <strong>Равновесие Доннана</strong> — перераспределение электролитов через мембрану.</li>\n      </ul>\n    </div>\n  </div>\n</div>"}, {"id": "m10", "num": "10", "title": "Общая характеристика биогенных элементов и ксенобиотиков", "rpdRef": "РПД 11.1–11.3 · Testy 3.1", "tags": "биогенность кларки органогены макроэлементы микроэлементы ультрамикроэлементы металлы жизни примесные аккумулирующиеся ксенобиотики ассимиляция катаболизм метаболизм токсиканты", "html": "\n<div class=\"stack-sm small\">\n  <div class=\"tldr-box\"><strong>💡 Простыми словами:</strong> 99% нашего тела — это 11 макроэлементов (из них 6 — органогены). Микроэлементов доли процента, но без них не работают ферменты и гормоны (например, Fe в гемоглобине и I в тироксине).</div>\n  <div class=\"grid-2\">\n    <div class=\"subcard\">\n      <h3>Классификация по В.И. Вернадскому</h3>\n      <ul class=\"tight\">\n        <li><strong>Макроэлементы (&gt;10⁻²%):</strong> <code>O, C, H, N, Ca, P, K, S, Na, Cl, Mg</code> (~99% массы).</li>\n        <li><strong>Микроэлементы (10⁻³–10⁻⁵%):</strong> <code>Fe, Zn, Cu, I, F, Br, Mn, Co, Cr, Mo, Se, B, Si</code>.</li>\n        <li><strong>Ультрамикроэлементы (&lt;10⁻⁵%):</strong> <code>Au, Ag, Hg, Pb, Cd, Ra</code>.</li>\n        <li><strong>Органогены (6):</strong> <code>C, H, O, N, P, S</code>.</li>\n        <li><strong>«Металлы жизни» (РПД):</strong> <code>K, Na, Ca, Mg, Mn, Fe, Cu, Zn</code>.</li>\n      </ul>\n    </div>\n    <div class=\"subcard\">\n      <h3>Биогеохимия, примесные в-ва и ксенобиотики</h3>\n      <ul class=\"tight\">\n        <li><strong>Биогеохимия</strong> — химия процессов в земной коре с участием живых организмов. <strong>Кларк</strong> — среднее содержание элемента в земной коре.</li>\n        <li><strong>Примесные элементы:</strong> попадают случайно — <em>аккумулирующиеся</em> (Pb, Hg, Cd, Sr) и <em>неаккумулирующиеся</em>.</li>\n        <li><strong>Ксенобиотики</strong> — чужеродные в-ва (пестициды, лекарства, загрязнители).</li>\n        <li><strong>Ассимиляция (анаболизм)</strong> — синтез; <strong>катаболизм</strong> — распад; вместе — <strong>метаболизм</strong>.</li>\n        <li>Токсичность Hg, Pb, Cd, As = блокирование <strong>–SH групп</strong> белков; Sr²⁺/Pb²⁺ замещают Ca²⁺ в костях.</li>\n      </ul>\n    </div>\n  </div>\n</div>"}];
+const FORMULAS = [{"cat": "Термодинамика", "title": "1-й закон термодинамики", "f": "Q = ΔU + A   (ΔU = Q − A)", "vars": "<strong>Q</strong> — теплота (Дж/кДж); <strong>ΔU</strong> — изменение внутр. энергии; <strong>A</strong> — работа системы против внешних сил.", "ex": "Системе передали Q = 500 Дж, она совершила работу A = 200 Дж → ΔU = 500 − 200 = <strong>+300 Дж</strong>.", "note": "При V = const: A = 0, Qᵥ = ΔU. При P = const (условия организма): Qₚ = ΔH."}, {"cat": "Термодинамика", "title": "Закон Гесса (ΔH°обр и ΔH°сгор)", "f": "ΔH°р = Σν·ΔH°обр(прод) − Σν·ΔH°обр(исх)\nΔH°р = Σν·ΔH°сгор(исх) − Σν·ΔH°сгор(прод)", "vars": "<strong>ν</strong> — коэффициенты в уравнении реакции; <strong>ΔH°обр</strong> — станд. энтальпия образования (кДж/моль).", "ex": "C + O₂ → CO₂: ΔH°р = (−393,5) − (0 + 0) = <strong>−393,5 кДж/моль</strong> (выделяется тепло!).", "note": "Не путайте знак: для простых устойчивых веществ (O₂, N₂, Cграфит) ΔH°обр = 0!"}, {"cat": "Термодинамика", "title": "Энтропия и энергия Гиббса", "f": "ΔS°р = Σν·S°(прод) − Σν·S°(исх)\nΔG° = ΔH° − T·ΔS°", "vars": "<strong>ΔH°</strong> — в кДж/моль; <strong>ΔS°</strong> — в <strong>кДж/(моль·К)</strong>!; <strong>T</strong> — в Кельвинах (t + 273).", "ex": "ΔH° = −6,58 кДж, ΔS° = −9,5 Дж/К = −0,0095 кДж/К, T = 298 К → ΔG° = −6,58 − 298·(−0,0095) = <strong>−3,75 кДж/моль</strong> (&lt;0, идёт сама!).", "note": "Ловушка №1 на зачёте: ВСЕГДА делите ΔS° на 1000 перед подстановкой в ΔG°!"}, {"cat": "Термодинамика", "title": "Калорийность пищи", "f": "Q = [m(б) + m(у)]·4,1 + m(ж)·9,2", "vars": "<strong>m(б), m(у), m(ж)</strong> — массы белков, углеводов и жиров в <strong>граммах</strong> (m = m<sub>прод</sub> · ω<sub>доля</sub>).", "ex": "100 г продукта (б: 5% = 5 г, у: 10% = 10 г, ж: 2% = 2 г) → Q = (5+10)·4,1 + 2·9,2 = 61,5 + 18,4 = <strong>79,9 ккал</strong>.", "note": "Коэффициенты 4,1 и 9,2 дают ответ в ккал (не путайте с кДж!)."}, {"cat": "Термодинамика", "title": "Константа равновесия и фазы Гиббса", "f": "K = [прод]^ν / [исх]^ν   (ΔG° = −RT ln K)\nС = К − Ф + 2", "vars": "<strong>[X]</strong> — равновесные концентрации (моль/л); <strong>К</strong> — компоненты; <strong>Ф</strong> — фазы; <strong>С</strong> — степени свободы.", "ex": "N₂O₄ ↔ 2NO₂ при [N₂O₄]=0,04, [NO₂]=0,05 → K = 0,05² / 0,04 = <strong>0,0625 моль/л</strong>.", "note": "Твёрдые вещества и чистая вода в выражение K не входят!"}, {"cat": "Кинетика", "title": "Скорость реакции и ЗДМ", "f": "vср = ±ΔC / Δτ\nv = k · [A]^a · [B]^b", "vars": "<strong>C</strong> — моль/л; <strong>τ</strong> — время (с); <strong>k</strong> — константа скорости. Ед. v: <strong>моль/(л·с)</strong>.", "ex": "CO + Cl₂ → COCl₂: [CO] ↑ в 4 раза, [Cl₂] ↑ в 3 раза → v ↑ в 4·3 = <strong>12 раз</strong>.", "note": "Твёрдые вещества (углерод, металл, осадок) в кинетическое уравнение не пишут!"}, {"cat": "Кинетика", "title": "Период полупревращения (τ₀,₅)", "f": "0 пор.: τ½ = C₀ / (2k)\n1 пор.: τ½ = ln2 / k ≈ 0,693 / k\n2 пор.: τ½ = 1 / (k·C₀)", "vars": "<strong>k</strong> — константа скорости; <strong>C₀</strong> — исходная концентрация. Для 1 пор.: <code>C = C₀·e^(−kτ)</code>.", "ex": "¹³¹I с τ½ = 8 сут → k = 0,693 / 8 = <strong>0,0866 сут⁻¹</strong>. Через 16 сут (2 периода) останется ½·½ = <strong>25%</strong>.", "note": "Только у реакций 1-го порядка τ½ НЕ зависит от исходной концентрации C₀."}, {"cat": "Кинетика", "title": "Вант-Гофф, Аррениус, Михаэлис–Ментен", "f": "v₂ / v₁ = γ^((t₂ − t₁)/10)\nk = A · e^(−Eₐ / RT)\nv = Vmax·[S] / (KM + [S])", "vars": "<strong>γ</strong> — темп. коэфф. (2–4); <strong>Eₐ</strong> — энергия активации (Дж/моль); <strong>K_M</strong> — константа Михаэлиса.", "ex": "γ = 2, t: 20→50°C (Δt = 30°C) → v₂/v₁ = 2³ = <strong>8 раз</strong>. При Δt = −20°C → v ↓ в 4 раза.", "note": "Чем выше Eₐ, тем МЕДЛЕННЕЕ реакция!"}, {"cat": "Растворы", "title": "6 способов выражения концентраций", "f": "ω = m(X) / m(р-ра)\nC(X) = n(X) / V(л)   |   C(fX) = Z·C(X)\nb(X) = n(X) / m_р-ля(кг)\nT = m(X) / V(мл)   |   N(X) = n(X) / Σnᵢ", "vars": "<strong>m(X)</strong> — масса в-ва (г); <strong>n = m/M</strong> (моль); <strong>V</strong> — объём раствора; <strong>Z</strong> — эквивалентное число (для Na₂CO₃ Z=2).", "ex": "38% HCl (ρ=1,19, M=36,5): <code>C = (ω·ρ·1000)/M</code> = (0,38·1,19·1000)/36,5 = <strong>12,4 моль/л</strong>.", "note": "Частая путаница: C и Cэ — на 1 л <em>раствора</em>, а b — на 1 кг чистого <em>растворителя</em>!"}, {"cat": "Растворы", "title": "Смешение и разбавление растворов", "f": "C₁·V₁ = C₂·V₂\nC_см = (C₁V₁ + C₂V₂) / (V₁ + V₂)", "vars": "<strong>V₁, V₂</strong> — в одинаковых единицах (оба мл или оба л); <strong>C</strong> — моль/л.", "ex": "Сколько 2 М NaCl надо для 100 мл 0,5 М NaCl? V₁ = (0,5·100)/2 = <strong>25 мл</strong> (+75 мл воды).", "note": "Для кристаллогидратов n(соли) = n(гидрата), а воду из кристаллов прибавляйте к массе растворителя!"}, {"cat": "Растворы", "title": "Закон Рауля (Δtзам, Δtкип, пар)", "f": "Δtзам = i · Kк · b   (tзам = 0 − Δtзам)\nΔtкип = i · Kэ · b   (tкип = 100 + Δtкип)\n(p₀ − p)/p₀ = N(X)", "vars": "<strong>b</strong> — моляльность (моль/кг); <strong>Kк(H₂O) = 1,86</strong>; <strong>Kэ(H₂O) = 0,52</strong> К·кг/моль; <strong>i</strong> — изотонич. коэфф.", "ex": "0,2 моль/кг глюкозы (i=1): Δtзам = 1,86·0,2 = 0,37°C → tзам = <strong>−0,37°C</strong>.", "note": "Не забудьте минус у tзам и плюс 100°C у tкип! Неэлектролит → i = 1."}, {"cat": "Растворы", "title": "Осмотическое давление (Вант-Гофф)", "f": "π = i · C · R · T\ni = 1 + α(ν − 1)", "vars": "<strong>C</strong> — моль/л; <strong>R = 8,314</strong> Дж/(моль·К); <strong>T</strong> — К; <strong>ν</strong> — число ионов; итог <strong>π в кПа!</strong>", "ex": "0,1 М глюкозы (i=1) при 25°C (298 К): π = 0,1·8,314·298 = <strong>247,8 кПа</strong> (&lt;780 → гипотонический!).", "note": "1 атм = 101,325 кПа. MgCl₂ → ν = 3; Al₂(SO₄)₃ → ν = 5; глюкоза/сахароза → i = 1."}, {"cat": "pH и гидролиз", "title": "Ионная сила и активность ионов", "f": "I = ½ Σ Cᵢ · zᵢ²\na(X) = γ · C(X)\nlg γ = −0,51 · z² · √I", "vars": "<strong>Cᵢ</strong> — концентрация каждого иона (моль/л); <strong>zᵢ</strong> — заряд иона; <strong>γ</strong> — коэфф. активности.", "ex": "0,1 М NaCl: I = ½(0,1·1² + 0,1·1²) = <strong>0,1 M</strong>. 0,2 М Al₂(SO₄)₃: I = 15·0,2 = <strong>3,0 M</strong>.", "note": "Быстрые формулы: NaCl → I = C₀; MgCl₂/Na₂SO₄ → I = 3C₀; MgSO₄ → I = 4C₀; Al₂(SO₄)₃ → I = 15C₀."}, {"cat": "pH и гидролиз", "title": "pH, pOH и закон Оствальда", "f": "pH = −lg a(H⁺);   pH + pOH = 14\nKд = α²·C / (1−α) ≈ α²·C\nСлаб. к-та: pH = ½(pKₐ − lg C)\nСлаб. осн.: pOH = ½(pKb − lg C)", "vars": "<strong>a(H⁺) = γ·C</strong>; <strong>pK = −lg K</strong>; <strong>α</strong> — степень диссоциации (в долях).", "ex": "0,01 М HCl (γ=1): pH = −lg(10⁻²) = <strong>2,0</strong>. Если [OH⁻] = 10⁻⁴ → pOH = 4 → pH = <strong>10,0</strong>.", "note": "При разведении слабого электролита α всегда растёт (закон Оствальда)!"}, {"cat": "pH и гидролиз", "title": "Гидролиз (Kₕ, h, pH)", "f": "По аниону: Kₕ = Kw / Kₐ;  h = √(Kₕ / C)\npH = 7 + ½(pKₐ + lg C)\nПо катиону: Kₕ = Kw / Kb;  h = √(Kₕ / C)\npH = 7 − ½(pKb − lg C)", "vars": "<strong>Kw = 10⁻¹⁴</strong>; <strong>C</strong> — конц. соли (моль/л); <strong>h</strong> — степень гидролиза (доли ед., ×100 для %).", "ex": "0,1 М CH₃COONa (Kₐ=1,8·10⁻⁵): Kₕ = 10⁻¹⁴/(1,8·10⁻⁵) = 5,56·10⁻¹⁰; h = √(5,56·10⁻¹⁰/0,1) = <strong>7,45·10⁻⁵</strong> (0,0075%).", "note": "Внимательно: под корнем именно ДЕЛЕНИЕ Kₕ / C (в РПД №16 была опечатка)!"}, {"cat": "Буферы", "title": "Гендерсон–Хассельбах и ёмкость B", "f": "Кисл.: pH = pKₐ + lg(C_соли / C_к)\nЩел.: pH = 14 − pKb + lg(C_осн / C_соли)\nB = n / (z · V_буф · ΔpH)", "vars": "<strong>C_соли/C_к</strong> — можно заменить на <strong>n_соли/n_к</strong>!; <strong>V_буф</strong> — в <strong>литрах!</strong>; <strong>ΔpH = |pH₂−pH₁|</strong>.", "ex": "Равные моли CH₃COOH и CH₃COONa (pKₐ=4,74): lg(1) = 0 → pH = <strong>4,74</strong> (здесь макс. ёмкость B!).", "note": "В кислотном буфере больше соли → pH выше pKₐ; больше кислоты → pH ниже pKₐ."}, {"cat": "ПР и Кнест", "title": "Произведение растворимости (Kₛ)", "f": "Kₛ(AₘBₙ) = [A]^m · [B]^n\nПc > Kₛ → осадок выпадает!", "vars": "<strong>[A], [B]</strong> — концентрации ионов (моль/л) ПОСЛЕ смешения; <strong>m, n</strong> — индексы в формуле.", "ex": "AgBr: S = 4,7·10⁻⁹ M → Kₛ = S² = <strong>2,2·10⁻¹⁷</strong>. Ca₃(PO₄)₂: Kₛ = [Ca²⁺]³·[PO₄³⁻]².", "note": "Смешали РАВНЫЕ объёмы? Сразу разделите обе исходные концентрации на 2!"}, {"cat": "ПР и Кнест", "title": "Константа нестойкости (Kнест)", "f": "Kнест = ([M] · [L]^n) / [MLₙ]", "vars": "<strong>[M]</strong> — ион комплексообразователя; <strong>[L]</strong> — свободный лиганд; <strong>[MLₙ]</strong> ≈ C<sub>компл</sub>.", "ex": "0,05 M K[Ag(CN)₂] при [CN⁻]=0,01, Kн=10⁻²¹ → [Ag⁺] = 10⁻²¹·0,05 / 0,01² = <strong>5·10⁻¹⁹ M</strong>.", "note": "Не забудьте возвести [L] в степень координационного числа n!"}, {"cat": "ОВР и адсорбция", "title": "Нернст и критерий ОВР", "f": "E = E° + (0,059 / n) · lg([Ox] / [Red])\nΔE = E_ox − E_red > 0 → идёт", "vars": "<strong>E°</strong> — станд. потенциал (В); <strong>n</strong> — число принятых/отданных ē; <strong>Ox</strong> — окисленная форма.", "ex": "Fe³⁺ (0,77 В) + H₂S (0,14 В): ΔE = 0,77 − 0,14 = <strong>+0,63 В &gt; 0</strong> → реакция идёт!", "note": "Чем больше E° пары, тем сильнее окислитель (Ox) в этой паре."}, {"cat": "ОВР и адсорбция", "title": "Адсорбция (Гиббс, Ленгмюр, из р-ра)", "f": "Г = −(Δσ / ΔC) · (C / RT)\nГ = (C₀ − Cₚ) · V(л) / m_угля(г)\nЛенгмюр: Г = Г∞·KC / (1 + KC)", "vars": "<strong>σ</strong> — Н/м (σ<sub>H₂O</sub> = 0,0728 Н/м); <strong>V</strong> — в <strong>литрах</strong>; <strong>m</strong> — масса угля (г).", "ex": "0,5 л 1,5 М CH₃COOH + 25 г угля → Cₚ=0,5 M: Г = (1,5−0,5)·0,5 / 25 = <strong>0,02 моль/г</strong>.", "note": "Ловушка: 50 мл = <strong>0,05 л</strong> (не 0,005 л!). Степень адс. = (C₀−Cₚ)/C₀ · 100%."}, {"cat": "Коллоиды", "title": "Порог коагуляции и КС", "f": "C_пор = (C_эл · V_эл) / (V_золь + V_эл)\nКС = 1 / C_пор\nV_эл = (γ · V_золь) / (C_эл − γ)", "vars": "<strong>C_эл, V_эл</strong> — электролит; <strong>V_золь</strong> — объём золя; <strong>γ</strong> = C<sub>пор</sub>.", "ex": "10 мл золя + 2 мл 1,25 мМ Na₂SO₄ → Cпор = (1,25·2)/(10+2) = <strong>0,208 ммоль/л</strong>; КС = 1/0,208 = <strong>4,8 л/ммоль</strong>.", "note": "В знаменателе ВСЕГДА сумма объёмов V<sub>золь</sub> + V<sub>эл</sub>! Следите за ммоль/л vs моль/л."}, {"cat": "Коллоиды", "title": "Закон эквивалентов (титриметрия)", "f": "Cэ₁ · V₁ = Cэ₂ · V₂", "vars": "<strong>Cэ</strong> — нормальность (моль-экв/л); <strong>V</strong> — объёмы в одинаковых единицах (мл или л).", "ex": "10 мл CH₃COOH оттитрованы 15 мл 0,05 М KOH (1:1) → C = (0,05·15)/10 = <strong>0,075 M</strong>.", "note": "При реакции 1:1 (KOH + CH₃COOH, NaOH + HCl) вместо Cэ можно брать обычную C (моль/л)!"}];
+const ELEMENTS = [{"sym": "H", "name": "Водород", "z": 1, "grp": "Органогены", "pos": "1 пер., IA (VIIA) гр., s-элемент; H₂", "ec": "1s¹; с.о.: −1 (гидриды), 0, +1", "orb": [["1s", ["↑"]]], "phys": "Бесцветный газ без запаха, самый лёгкий, малорастворим в воде.", "rxns": "2Na⁰ + H₂⁰ → 2Na⁺H⁻ (H₂ — окислитель: H₂⁰ + 2ē → 2H⁻)<br>H₂⁰ + Cl₂⁰ → 2H⁺Cl⁻ (H₂ — восстановитель: H₂⁰ − 2ē → 2H⁺)<br>2H₂O₂ → 2H₂O + O₂↑ (каталаза)", "bio": "~10% массы тела; вода, биомолекулы, pH (H⁺), энергообмен (НАДН/АТФ). Препараты: 3% H₂O₂ (антисептик), HCl разв., вода для инъекций."}, {"sym": "C", "name": "Углерод", "z": 6, "grp": "Органогены", "pos": "2 пер., IVA гр., p-элемент; алмаз, графит", "ec": "1s²2s²2p² (возб. 2s¹2p³); с.о.: −4, +2, +4", "orb": [["2s осн", ["↑↓"]], ["2p осн", ["↑", "↑", ""]], ["→ возб 2s", ["↑"]], ["2p", ["↑", "↑", "↑"]]], "phys": "Тв.; графит (серый, проводит ток), алмаз (прозрачный, сверхтвёрдый); в воде нерастворимы.", "rxns": "2C + O₂(нед) → 2CO;  C + O₂ → CO₂<br>CO₂ + H₂O ↔ H₂CO₃ ↔ H⁺ + HCO₃⁻ (буфер крови!)<br>Na₂CO₃ + H₂O ↔ NaHCO₃ + NaOH (щелочная среда)", "bio": "~18% массы тела, скелет всех органических в-в. CO образует карбоксигемоглобин (блокирует O₂). Препараты: активированный уголь (адсорбент), NaHCO₃ (антацид, при ацидозе), CaCO₃."}, {"sym": "N", "name": "Азот", "z": 7, "grp": "Органогены", "pos": "2 пер., VA гр., p-элемент; N₂", "ec": "1s²2s²2p³; с.о.: −3, −2, −1, 0, +1..+5 (донор-акц. до 4 связей)", "orb": [["2s", ["↑↓"]], ["2p", ["↑", "↑", "↑"]]], "phys": "Бесцветный газ без запаха, плохо раств. в воде, инертен из-за связи N≡N.", "rxns": "NH₃ + H₂O ↔ NH₄⁺ + OH⁻ (слабощелочная среда)<br>4NH₃ + 5O₂ → 4NO + 6H₂O (катализатор Pt)<br>NO₂⁻ + Fe²⁺(Hb) + 2H⁺ → NO + Fe³⁺(MetHb) + H₂O", "bio": "~3% массы; аминокислоты, белки, ДНК/РНК, мочевина, NO (вазодилататор). Нитриты → метгемоглобин. Препараты: 10% NH₃ (нашатырный спирт), N₂O (наркоз), нитроглицерин (R–O–NO₂)."}, {"sym": "O", "name": "Кислород", "z": 8, "grp": "Органогены", "pos": "2 пер., VIA гр., p-элемент; O₂, O₃", "ec": "1s²2s²2p⁴; с.о.: −2, −1 (H₂O₂), 0, +2 (OF₂)", "orb": [["2s", ["↑↓"]], ["2p", ["↑↓", "↑", "↑"]]], "phys": "O₂ — бесцветный газ без запаха; O₃ (озон) — голубой с резким запахом, сильный окислитель.", "rxns": "5H₂O₂ + 2KMnO₄ + 3H₂SO₄ → 2MnSO₄ + 5O₂↑ + K₂SO₄ + 8H₂O (H₂O₂ — восст.)<br>H₂O₂ + 2KI + H₂SO₄ → I₂↓ + K₂SO₄ + 2H₂O (H₂O₂ — окислитель)<br>2H₂O₂ → 2H₂O + O₂↑ (каталаза крови → пена на ране)", "bio": "~65% массы; конечный акцептор ē в ЭТЦ. АФК (O₂•⁻, H₂O₂) обезвреживают СОД и каталаза. Препараты: мед. O₂ (гипоксия), 3% H₂O₂ (антисептик, пенится с каталазой), озон."}, {"sym": "P", "name": "Фосфор", "z": 15, "grp": "Органогены", "pos": "3 пер., VA гр., p-элемент; P₄ (белый), P (красный)", "ec": "[Ne]3s²3p³ (возб. 3s¹3p³3d¹); с.о.: −3, +3, +5", "orb": [["3s возб", ["↑"]], ["3p", ["↑", "↑", "↑"]], ["3d", ["↑", "", "", "", ""]]], "phys": "Белый — воскообразный, ядовит, светится; красный — порошок, не ядовит; в воде нерастворимы.", "rxns": "4P + 5O₂ → 2P₂O₅;  P₂O₅ + 3H₂O → 2H₃PO₄<br>H₃PO₄ ↔ H⁺ + H₂PO₄⁻ ↔ 2H⁺ + HPO₄²⁻ (фосфатный буфер!)<br>Na₃PO₄ + H₂O ↔ Na₂HPO₄ + NaOH (щелочная среда)", "bio": "~1% массы; гидроксиапатит, АТФ, ДНК/РНК, фосфолипиды, фосфатный буфер. ФОС (связи P–S) — нервно-паралитические яды. Препараты: АТФ, фитин, глицерофосфат Ca."}, {"sym": "S", "name": "Сера", "z": 16, "grp": "Органогены", "pos": "3 пер., VIA гр., p-элемент; S₈", "ec": "[Ne]3s²3p⁴ (возб. до 3s¹3p³3d²); с.о.: −2, 0, +2, +4, +6", "orb": [["3s", ["↑↓"]], ["3p", ["↑↓", "↑", "↑"]], ["3d(осн)", ["", "", "", "", ""]]], "phys": "Жёлтые кристаллы/порошок без запаха, в воде нерастворима.", "rxns": "H₂S + 2FeCl₃ → 2FeCl₂ + S↓ + 2HCl (H₂S — только восст.)<br>SO₂ + H₂O ↔ H₂SO₃;  Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂↑ + 2H₂O<br>S₂O₃²⁻ + CN⁻ → SO₃²⁻ + SCN⁻  [Na₂S₂O₃ + NaCN → Na₂SO₃ + NaSCN] (антидот CN⁻)", "bio": "~0,25% массы; цистеин, метионин, –S–S– мостики, глутатион, –SH группы (мишень тяж. металлов!). Препараты: сера очищенная, Na₂S₂O₃ (антидот), MgSO₄, BaSO₄."}, {"sym": "Na", "name": "Натрий", "z": 11, "grp": "Металлы жизни", "pos": "3 пер., IA гр., s-элемент; Na", "ec": "[Ne]3s¹; с.о.: 0, +1", "orb": [["3s", ["↑"]]], "phys": "Мягкий серебристо-белый металл, легче воды, бурно реагирует с H₂O.", "rxns": "2Na + 2H₂O → 2NaOH + H₂↑<br>2Na + O₂ → Na₂O₂ (пероксид!)<br>2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂↑ (регенерация O₂!)", "bio": "Главный <strong>внеклеточный катион</strong> (антагонист K⁺); Na⁺/K⁺-насос, осмос, нервный импульс, синтез HCl в желудке. Препараты: 0,9% NaCl (физраствор), NaHCO₃ (антацид), Na₂SO₄, Na₂S₂O₃."}, {"sym": "K", "name": "Калий", "z": 19, "grp": "Металлы жизни", "pos": "4 пер., IA гр., s-элемент; K", "ec": "[Ar]4s¹; с.о.: 0, +1", "orb": [["4s", ["↑"]]], "phys": "Мягкий серебристо-белый металл, активнее Na, хранят под керосином.", "rxns": "2K + 2H₂O → 2KOH + H₂↑<br>K + O₂ → KO₂ (надпероксид!)<br>4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂↑ (подлодки, космос!)", "bio": "Главный <strong>внутриклеточный катион</strong>; мембранный потенциал, ритм сердца. Слабый комплексообразователь (кроме валиномицина/краун-эфиров). Препараты: KCl, KI, KMnO₄, панангин."}, {"sym": "Mg", "name": "Магний", "z": 12, "grp": "Металлы жизни", "pos": "3 пер., IIA гр., s-элемент; Mg", "ec": "[Ne]3s²; с.о.: 0, +2", "orb": [["3s", ["↑↓"]]], "phys": "Лёгкий серебристый металл, покрыт защитной плёнкой MgO.", "rxns": "Mg + 2HCl → MgCl₂ + H₂↑<br>MgO + 2HCl → MgCl₂ + H₂O (антацидное действие)<br>BaCl₂ + MgSO₄ → BaSO₄↓ + MgCl₂ (антидот Ba²⁺!)", "bio": "Антагонист Ca²⁺; кофактор ~300 ферментов, <strong>гидролиз АТФ</strong>, центр <strong>хлорофилла</strong> (связан с <strong>N</strong>!). Избыток угнетает ЦНС. Препараты: MgSO₄ (антидот Ba²⁺, слабит., гипотенз.), MgO, аспаркам."}, {"sym": "Ca", "name": "Кальций", "z": 20, "grp": "Металлы жизни", "pos": "4 пер., IIA гр., s-элемент; Ca", "ec": "[Ar]4s²; с.о.: 0, +2", "orb": [["4s", ["↑↓"]]], "phys": "Серебристо-белый мягкий металл, реагирует с водой.", "rxns": "Ca + 2H₂O → Ca(OH)₂ + H₂↑<br>CaCl₂ + (NH₄)₂C₂O₄ → CaC₂O₄↓ + 2NH₄Cl<br>CaC₂O₄↓ + 2H⁺(HCl/HNO₃) → Ca²⁺ + H₂C₂O₄ (раств. в сильн. к-тах!)", "bio": "~1,5–2% массы (99% в костях — гидроксиапатит). Свёртывание крови, сокращение мышц, кальциевый буфер. Антагонист Mg²⁺. Препараты: CaCl₂, глюконат Ca, гипс CaSO₄·½H₂O (хирургия/стомат.)."}, {"sym": "Mn", "name": "Марганец", "z": 25, "grp": "Металлы жизни", "pos": "4 пер., VIIB гр., d-элемент; Mn", "ec": "[Ar]3d⁵4s²; с.о.: +2, +3, +4, +6, +7 (Mn³⁺ и Mn⁶⁺ диспроп.!)", "orb": [["3d", ["↑", "↑", "↑", "↑", "↑"]], ["4s", ["↑↓"]]], "phys": "Твёрдый хрупкий серебристо-белый металл.", "rxns": "Кислая: 2KMnO₄ + 5H₂O₂ + 3H₂SO₄ → 2MnSO₄ + 5O₂↑ + K₂SO₄ + 8H₂O (обесцв.)<br>Нейтр.: 2KMnO₄ + 3Na₂SO₃ + H₂O → 2MnO₂↓ + 3Na₂SO₄ + 2KOH (бурый↓)<br>Щел.: 2KMnO₄ + Na₂SO₃ + 2KOH → 2K₂MnO₄ + Na₂SO₄ + H₂O (зелёный)", "bio": "Митохондриальная СОД, аргиназа, рост костей. Препараты: <strong>KMnO₄</strong> (0,01–0,1% — полоскания, промыв. желудка; 5% — ожоги). Антидот — 3% H₂O₂ + CH₃COOH."}, {"sym": "Fe", "name": "Железо", "z": 26, "grp": "Металлы жизни", "pos": "4 пер., VIIIB гр., d-элемент; Fe", "ec": "[Ar]3d⁶4s² (6 эл. на 3d!); с.о.: +2, +3 (+6)", "orb": [["3d", ["↑↓", "↑", "↑", "↑", "↑"]], ["4s", ["↑↓"]]], "phys": "Ковкий блестящий металл, ферромагнетик, ржавеет во влажном воздухе.", "rxns": "Fe + 2HCl → FeCl₂ + H₂↑;  2Fe + 3Cl₂ → 2FeCl₃<br>FeSO₄ + K₃[Fe(CN)₆] → KFe[Fe(CN)₆]↓ (синий, турнбулева синь; тест на Fe²⁺!)<br>FeCl₃ + 3KSCN → Fe(SCN)₃ (кроваво-красный — тест на Fe³⁺!)", "bio": "Гемоглобин (Fe²⁺ в окружении 4N гема), каталаза (Fe³⁺), цитохромы (ЭТЦ). Дефицит → <strong>анемия</strong>. Препараты: FeSO₄ (сорбифер, ферроплекс), лактат Fe."}, {"sym": "Cu", "name": "Медь", "z": 29, "grp": "Металлы жизни", "pos": "4 пер., IB гр., d-элемент; Cu", "ec": "[Ar]3d¹⁰4s¹ (проскок ē!); с.о.: +1, +2 (уст. в воде)", "orb": [["3d", ["↑↓", "↑↓", "↑↓", "↑↓", "↑↓"]], ["4s", ["↑"]]], "phys": "Пластичный красновато-розовый металл с высокой электропроводностью.", "rxns": "Cu + 4HNO₃(конц) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O<br>2CuSO₄ + 2NH₃·H₂O → (CuOH)₂SO₄↓(голуб.) + (NH₄)₂SO₄ (недост. NH₃)<br>CuSO₄ + 4NH₃·H₂O → [Cu(NH₃)₄]SO₄(ярко-синий р-р) + 4H₂O (избыток NH₃)", "bio": "Кроветворение, цитохром-c-оксидаза, церулоплазмин, Cu/Zn-СОД, коллаген. Наруш. обмена → б-нь Вильсона. Препараты: CuSO₄ (вяжущее, антисептик, ожоги фосфором)."}, {"sym": "Zn", "name": "Цинк", "z": 30, "grp": "Металлы жизни", "pos": "4 пер., IIB гр., d-элемент; Zn", "ec": "[Ar]3d¹⁰4s²; с.о.: 0, +2", "orb": [["3d", ["↑↓", "↑↓", "↑↓", "↑↓", "↑↓"]], ["4s", ["↑↓"]]], "phys": "Голубовато-белый металл, на воздухе покрывается оксидной плёнкой.", "rxns": "Zn + 2HCl → ZnCl₂ + H₂↑<br>Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑ (амфотерен!)<br>Zn(OH)₂ + 2NaOH → Na₂[Zn(OH)₄]", "bio": "Активный центр <strong>карбоангидразы</strong> и <strong>карбоксипептидазы</strong>, Cu/Zn-СОД, инсулина; иммунитет, вкус, заживление ран. Препараты: ZnO (мази, присыпки), ZnSO₄·7H₂O (глазные капли)."}, {"sym": "Cl", "name": "Хлор", "z": 17, "grp": "Микроэлементы и фон", "pos": "3 пер., VIIA гр., p-элемент; Cl₂", "ec": "[Ne]3s²3p⁵; с.о.: −1, 0, +1, +3, +5, +7", "orb": [["3s", ["↑↓"]], ["3p", ["↑↓", "↑↓", "↑"]]], "phys": "Жёлто-зелёный ядовитый газ с резким запахом (ПДК ≈ 0,001 мг/л).", "rxns": "Cl₂ + H₂O ↔ HCl + HClO (диспропорционирование; HClO разл. на УФ!)<br>KCl + AgNO₃ → AgCl↓(белый творож.) + KNO₃<br>AgCl↓ + 2NH₃ → [Ag(NH₃)₂]Cl (раств. осадка!)", "bio": "Главный <strong>внеклеточный анион</strong> (~2–2,5 моль); осмос, HCl желудочного сока (pH 1–3), хлоридный сдвиг. Препараты: NaCl, KCl, CaCl₂, хлоргексидин, хлорамин, NaClO."}, {"sym": "I", "name": "Йод", "z": 53, "grp": "Микроэлементы и фон", "pos": "5 пер., VIIA гр., p-элемент; I₂", "ec": "[Kr]4d¹⁰5s²5p⁵; с.о.: −1, 0, +1, +5, +7", "orb": [["5s", ["↑↓"]], ["5p", ["↑↓", "↑↓", "↑"]]], "phys": "Тёмно-фиолетовые кристаллы с металл. блеском, возгоняются; плохо раств. в H₂O (лучше в KI).", "rxns": "10KI + 2KMnO₄ + 8H₂SO₄ → 5I₂↓ + 2MnSO₄ + 6K₂SO₄ + 8H₂O<br>KI + AgNO₃ → AgI↓(ярко-жёлт., нераств. в NH₃)<br>I₂ + крахмал → синий комплекс", "bio": "Гормоны <strong>щитовидной железы</strong> (тироксин Т₄, Т₃). Дефицит → <strong>эндемический зоб</strong>. Препараты: KI, 5% спиртовой р-р I₂, р-р Люголя, повидон-йод."}, {"sym": "Cr", "name": "Хром", "z": 24, "grp": "Микроэлементы и фон", "pos": "4 пер., VIB гр., d-элемент; Cr", "ec": "[Ar]3d⁵4s¹ (проскок ē!); с.о.: +2, +3, +6 (Cr²⁺ неуст. в воде!)", "orb": [["3d", ["↑", "↑", "↑", "↑", "↑"]], ["4s", ["↑"]]], "phys": "Твёрдый блестящий металл, коррозионностойкий.", "rxns": "Cr₂O₃ + 6HCl → 2CrCl₃ + 3H₂O;  Cr₂O₃ + 2NaOH + 3H₂O → 2Na[Cr(OH)₄] (амф.!)<br>2K₂CrO₄(жёлт.) + H₂SO₄ ↔ K₂Cr₂O₇(оранж.) + K₂SO₄ + H₂O<br>K₂Cr₂O₇ + 3Na₂SO₃ + 4H₂SO₄ → Cr₂(SO₄)₃(зел.) + 3Na₂SO₄ + K₂SO₄ + 4H₂O", "bio": "<strong>Cr³⁺</strong> усиливает действие инсулина (липидный и углеводный обмен). <strong>Cr⁶⁺</strong> — канцероген и сильный окислитель. Препараты: пиколинат Cr³⁺."}, {"sym": "Al", "name": "Алюминий", "z": 13, "grp": "Микроэлементы и фон", "pos": "3 пер., IIIA гр., p-элемент; Al", "ec": "[Ne]3s²3p¹ (возб. 3s¹3p²); с.о.: 0, +3 (макс. КЧ = 6!)", "orb": [["3s", ["↑↓"]], ["3p", ["↑", "", ""]]], "phys": "Лёгкий серебристо-белый металл, защищён плёнкой Al₂O₃.", "rxns": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑ (амфотерен!)<br>Al₂(SO₄)₃ + 3Na₂CO₃ + 3H₂O → 2Al(OH)₃↓ + 3CO₂↑ + 3Na₂SO₄ (полный гидролиз)", "bio": "Лёгкие, щитовидная железа, печень, мозг; избыток нейротоксичен. Al₂(SO₄)₃ — коагулянт для очистки воды. Препараты: <strong>квасцы</strong> KAl(SO₄)₂·12H₂O (вяжущее, кровоостан.), Алмагель/Фосфалюгель."}, {"sym": "Be", "name": "Бериллий", "z": 4, "grp": "Токсиканты", "pos": "2 пер., IIA гр., s-элемент; Be", "ec": "1s²2s² (возб. 2s¹2p¹); с.о.: 0, +2 (КЧ = 4!)", "orb": [["2s", ["↑↓"]], ["2p", ["", "", ""]]], "phys": "Твёрдый лёгкий светло-серый металл, стоек благодаря плёнке BeO.", "rxns": "Be + 2NaOH + 2H₂O → Na₂[Be(OH)₄] + H₂↑ (амфотерен!)<br>Be(OH)₂ + 2NaOH → Na₂[Be(OH)₄];  Be(OH)₂ + 2HCl → BeCl₂ + 2H₂O", "bio": "<strong>Высокотоксичен, канцерогенен!</strong> Замещает Mg²⁺/Ca²⁺ в ферментах и костях → «бериллиевый рахит», <strong>бериллиоз</strong> лёгких. В медицине не используется."}, {"sym": "Pb", "name": "Свинец", "z": 82, "grp": "Токсиканты", "pos": "6 пер., IVA гр., p-элемент; Pb", "ec": "[Xe]4f¹⁴5d¹⁰6s²6p²; с.о.: +2 (уст.), +4 (PbO₂ — окисл.)", "orb": [["6s", ["↑↓"]], ["6p", ["↑", "↑", ""]]], "phys": "Мягкий тяжёлый синевато-серый металл (tпл = 327°C).", "rxns": "PbO + 2NaOH + H₂O → Na₂[Pb(OH)₄] (амф.)<br>PbO₂ + 4HCl → PbCl₂↓ + Cl₂↑ + 2H₂O (Pb⁺⁴ — только окислитель!)<br>Pb²⁺ + S²⁻ → PbS↓ (чёрный);  Pb²⁺ + 2I⁻ → PbI₂↓ (жёлт.)", "bio": "<strong>Аккумулирующийся токсикант!</strong> Блокирует <strong>–SH группы</strong> ферментов (анемия), копится в костях (изоморфен Ca²⁺), сатурнизм. Антидоты: тетацин-кальций (CaNa₂ЭДТА), унитиол."}];
+const EXTRA_ELEMENTS = [["B (Бор)", "IIIA, p, +3", "H₃BO₃ (слаб. к-та), бура Na₂B₄O₇·10H₂O, бораны (B–H). Борно-этиловый эфир горит <strong>зелёным</strong> пламенем.", "Сыворотка, ногти, волосы, мозг. H₃BO₃ и бура — антисептики."], ["Si (Кремний)", "IVA, p, −4,+4", "SiO₂ (кварц), силикаты (K₂SiO₃ — щел. среда), силиконы.", "Кожа, хрящи, сухожилия, роговица. Силикоз лёгких. Сорбенты (Смекта, Полисорб)."], ["Sn (Олово)", "IVA, p, +2,+4", "SnO, SnO₂ (амф.); Sn²⁺ — восстановитель.", "Микроэлемент; SnF₂ в стоматологических пастах."], ["Sr (Стронций)", "IIA, s, +2", "Sr(OH)₂ — сильн. осн.; SrSO₄, SrCO₃ малорастворимы.", "Изоморфен Ca²⁺ → замещает его в костях (радиоактивный ⁹⁰Sr опасен!)."], ["Ba (Барий)", "IIA, s, +2", "Ba(OH)₂ — щёлочь; <strong>BaSO₄</strong> нерастворим даже в кислотах!", "<strong>BaSO₄</strong> — рентген ЖКТ. Антидот отравл. Ba²⁺ — <strong>MgSO₄</strong>."], ["F (Фтор)", "VIIA, p, −1", "F₂ — сильн. окислитель; HF (плавиковая к-та, травит стекло).", "Кости, зубы (фторапатит; ~1 мг/л в воде защищает от кариеса, избыток → флюороз/хрупкость костей)."], ["Br (Бром)", "VIIA, p, −1..+7", "Br₂ — бурая жидкость; HBr; AgBr↓ светло-жёлтый.", "Гипофиз, железы внутр. секреции. Бромиды — седативные (тормозят ЦНС)."], ["As (Мышьяк)", "VA, p, −3,+3,+5", "As₂O₃, арсенаты/арсениты; AsH₃ (арсин — яд).", "Токсикант (блокирует –SH группы!). Антидот — унитиол."], ["Sb (Сурьма)", "VA, p, −3,+3,+5", "Sb₂O₃ (амф.), SbCl₃ (гидролизуется).", "Токсична; соединения применялись при лейшманиозе."], ["Bi (Висмут)", "VA, p, +3,+5", "BiCl₃ (сильн. гидролиз → BiOCl↓, подавляется HCl).", "Вяжущее, обволакивающее (Де-Нол, Викалин, ксероформ)."], ["Co (Кобальт)", "VIIIB, d, +2,+3", "Co³⁺ в воде неуст., но прочен в комплексах (B₁₂).", "Центр <strong>витамина B₁₂</strong> (цианкобаламин) — кроветворение."], ["Ag, Au, Hg, Cd", "d-металлы", "Au раств. только в царской водке (HNO₃+3HCl). Hg²⁺, Cd²⁺ — мягкие к-ты (блок. –SH!).", "AgNO₃ (ляпис), колларгол/протаргол. Hg и Cd — опасные токсиканты."]];
+const QUAL_REACTIONS = [["Cl⁻", "AgNO₃ (в HNO₃)", "Белый творожистый осадок AgCl↓, растворимый в NH₃(водн.) → [Ag(NH₃)₂]Cl"], ["Br⁻", "AgNO₃", "Бледно-жёлтый осадок AgBr↓, малораств. в NH₃(водн.)"], ["I⁻", "AgNO₃ / крахмал (для I₂)", "Ярко-жёлтый AgI↓ (не раств. в NH₃); свободный I₂ + крахмал → синее окрашивание"], ["SO₄²⁻", "BaCl₂ (в HCl)", "Белый осадок BaSO₄↓, нерастворимый в кислотах"], ["CO₃²⁻", "HCl / HNO₃", "Выделение бесцветного газа CO₂↑ (помутнение известковой воды Ca(OH)₂)"], ["PO₄³⁻", "AgNO₃ (нейтр. среда)", "Жёлтый осадок Ag₃PO₄↓, растворимый в HNO₃ и NH₃"], ["Fe²⁺", "K₃[Fe(CN)₆]", "Синий осадок (турнбулева синь)"], ["Fe³⁺", "KSCN / K₄[Fe(CN)₆]", "Кроваво-красный р-р Fe(SCN)₃ / синий осадок (берлинская лазурь)"], ["Cu²⁺", "NH₃·H₂O (нед. → изб.)", "Голубой осадок (CuOH)₂SO₄↓ → ярко-синий р-р [Cu(NH₃)₄]SO₄"], ["Ca²⁺", "(NH₄)₂C₂O₄", "Белый осадок CaC₂O₄↓ (раств. в HCl/HNO₃, не в CH₃COOH)"], ["NH₄⁺", "NaOH (нагрев)", "Запах аммиака NH₃↑ (влажный лакмус синеет)"], ["H₃BO₃", "C₂H₅OH + H₂SO₄(конц)", "Борно-этиловый эфир горит зелёным пламенем"]];
+const UNIT_TRAPS = [["Объём", "50 мл → 0,05 л  (÷ 1000)", "НЕ 0,005 л! Классическая ошибка в Билете №0"], ["Масса", "200 г → 0,2 кг  (÷ 1000)", "Для моляльности b и Δtзам/Δtкип нужна масса в кг"], ["Энтальпия / Энтропия", "ΔS = −9,5 Дж/К → −0,0095 кДж/К  (÷ 1000)", "В ΔG = ΔH − TΔS оба слагаемых должны быть в кДж!"], ["Температура", "25 °C → 298 К  (+ 273)", "В π=iCRT, ΔG, Гиббсе, Аррениусе всегда Кельвины"], ["Массовая доля ω", "10% → 0,10  (÷ 100)", "В формуле C = ω·ρ·1000/M подставляют ω в долях"], ["Давление π", "1 атм = 101,325 кПа", "С R = 8,314 и C в моль/л формула π=iCRT даёт кПа!"], ["Концентрации", "1 ммоль/л = 10⁻³ моль/л", "В КС = 1/Cпор: 1/(ммоль/л) = л/ммоль (= 1000 л/моль)"]];
+const TASK_TRIGGERS = [["Даны ω (%) и плотность ρ (г/мл), найти C", "C = (ω · ρ · 1000) / M  (и Cэ = Z · C)"], ["Растворили кристаллогидрат (CaCl₂·6H₂O, BeCl₂·4H₂O)", "n(соли) = n(гидрата), m(соли) = n·M(соли), m(H₂O)общ = m(р-ра) − m(соли)"], ["«Гипо-, гипер- или изотонический?»", "Считаем π = iCRT (кПа) и сравниваем с плазмой крови (~740–780 кПа)"], ["«Температура замерзания / кипения»", "Δt = i·Kк·b (Kк=1,86) или i·Kэ·b (Kэ=0,52); tзам = −Δt, tкип = 100 + Δt"], ["«Ионная сила раствора»", "I = ½ΣCᵢzᵢ² (или 15·C₀ для Al₂(SO₄)₃, 3·C₀ для MgCl₂)"], ["«Kₕ, h, pH раствора соли»", "Kₕ = Kw/Kₐ (или Kb); h = √(Kₕ/C); pH по таблице гидролиза"], ["«Смешали слабую к-ту + её соль, найти pH»", "Буфер! Гендерсон–Хассельбах: pH = pKₐ + lg(n_соли / n_к)"], ["«Буферная ёмкость»", "B = n(к-ты или щел.) / (z · V_буф(л) · ΔpH)"], ["«Образуется ли осадок?»", "При равных объёмах C ÷ 2! Сравниваем Пc = [A]^m[B]^n с Kₛ"], ["«Концентрация ионов комплексообразователя»", "[M] = Kнест · C_компл / [L]^n (или кубическое уравнение без избытка)"], ["«Можно ли окислить … с помощью …?»", "ΔE = E_ox − E_red; если &gt; 0 — реакция возможна!"], ["«Поверхностное натяжение σ → адсорбция Г»", "Гиббс: Г = −(Δσ/ΔC)·(C/RT), где Δσ = σ_р-ра − 0,0728"], ["«Оттитровали фильтрат после угля → найти Г»", "Cр = C_т·V_т/V_ф; Г = (C₀ − Cₚ)·V_исх(л) / m_угля(г)"], ["«Напишите формулу мицеллы»", "Найти n = C·V обоих реагентов! Кто в избытке — даёт родственный ПОИ"], ["«Порог коагуляции / объём электролита»", "Cпор = C_эл·V_эл / (V_золь + V_эл); КС = 1/Cпор"], ["«Период полупревращения / ¹³¹I»", "k = 0,693 / τ½; C = C₀·e^(−kτ); τ = −ln(C/C₀) / k"]];
+const OVP_ROLES = [["Только окислители", "Высшая с.о. элемента", "KMnO₄ (Mn⁺⁷), HNO₃ (N⁺⁵), H₂SO₄ конц. (S⁺⁶), PbO₂ (Pb⁺⁴), K₂Cr₂O₇ (Cr⁺⁶), H₃PO₄/P₂O₅ (P⁺⁵)"], ["Только восстановители", "Низшая с.о. элемента", "H₂S (S⁻²), NH₃ (N⁻³), PH₃/Na₃P (P⁻³), KI (I⁻), металлы (Na, Zn, Fe⁰)"], ["Двойственность (Ox и Red)", "Промежуточная с.о.", "H₂O₂ (O⁻¹), HNO₂ (N⁺³), NO₂ (N⁺⁴), SO₂/Na₂SO₃ (S⁺⁴), Fe²⁺, H₂ (0)"]];
+const PROBLEMS = [{"id": "p1", "cat": "Растворы", "src": "zadachi №1", "q": "Рассчитайте молярную концентрацию соляной кислоты в растворе с массовой долей HCl 38% (ρ = 1,19 г/мл).", "ans": "12,4 моль/л", "sol": "1) В 1 л масса раствора: 1,19 · 1000 = 1190 г.<br>2) m(HCl) = 0,38 · 1190 = 452,2 г.<br>3) C = 452,2 / 36,46 = <strong>12,40 моль/л</strong> (универс. формула: C = ω·ρ·1000 / M)."}, {"id": "p2", "cat": "Растворы", "src": "zadachi №2", "q": "Смешали 100 мл 2 М и 250 мл 0,1 М растворов NaCl. Вычислите молярную концентрацию полученного раствора.", "ans": "0,643 моль/л", "sol": "1) n₁ = 2 · 0,1 = 0,20 моль; n₂ = 0,1 · 0,25 = 0,025 моль.<br>2) C = (0,20 + 0,025) / (0,10 + 0,25) = 0,225 / 0,35 = <strong>0,643 моль/л</strong>."}, {"id": "p3", "cat": "Растворы", "src": "zadachi №3", "q": "Определите C и Cэ 10% раствора Na₂CO₃ (ρ = 1,102 г/мл).", "ans": "C = 1,04 моль/л; Cэ = 2,08 моль-экв/л", "sol": "1) M(Na₂CO₃) = 106 г/моль, z = 2.<br>2) C = (0,10 · 1,102 · 1000) / 106 = <strong>1,04 моль/л</strong>.<br>3) Cэ = z·C = 2 · 1,04 = <strong>2,08 моль-экв/л</strong>."}, {"id": "p4", "cat": "Растворы", "src": "zadachi №4", "q": "В 200 мл воды растворили 5 г BeCl₂·4H₂O (ρ = 0,958 г/мл). Вычислите: а) титр, б) C, в) Cэ, г) b, д) ω(BeCl₂).", "ans": "T = 0,0123 г/мл; C = 0,154 M; Cэ = 0,308 M-экв; b = 0,163 моль/кг; ω = 1,28%", "sol": "1) M(BeCl₂) = 79,92; M(гидрата) = 151,98 г/моль.<br>2) n = 5 / 151,98 = 0,0329 моль; m(BeCl₂) = 0,0329 · 79,92 = 2,629 г.<br>3) m(р-ра) = 205 г; V(р-ра) = 205 / 0,958 = 214,0 мл = 0,214 л; m(H₂O)общ = 205 − 2,629 = 202,37 г.<br>а) T = 2,629 / 214 = <strong>0,0123 г/мл</strong>; б) C = 0,0329 / 0,214 = <strong>0,154 M</strong>; в) Cэ = 2C = <strong>0,308 M-экв</strong>; г) b = 0,0329 / 0,2024 = <strong>0,163 моль/кг</strong>; д) ω = 2,629 / 205 · 100% = <strong>1,28%</strong>."}, {"id": "p4b", "cat": "Растворы", "src": "РПД №9 (стр. 35)", "q": "В 133,65 мл воды растворили 32,65 г CaCl₂·6H₂O (ρ = 1,041 г/мл). Найдите ω(CaCl₂), C, Cэ и b.", "ans": "ω = 9,95%; C = 0,933 M; Cэ = 1,866 M-экв; b = 0,995 моль/кг", "sol": "1) M(CaCl₂) = 110,98; M(гидрата) = 219,07 г/моль.<br>2) n = 32,65 / 219,07 = 0,1490 моль; m(CaCl₂) = 0,1490 · 110,98 = 16,54 г.<br>3) m(р-ра) = 133,65 + 32,65 = 166,30 г; V = 166,30 / 1,041 = 159,75 мл = 0,1598 л.<br>4) m(H₂O)общ = 166,30 − 16,54 = 149,76 г = 0,1498 кг.<br>→ ω = <strong>9,95%</strong>; C = <strong>0,933 M</strong>; Cэ = <strong>1,866 M-экв</strong>; b = <strong>0,995 моль/кг</strong>."}, {"id": "p5", "cat": "Коллигативные", "src": "zadachi №5", "q": "Рассчитайте осмотическое давление при 25°C раствора, содержащего 225 г сахарозы (C₁₂H₂₂O₁₁) в 5 л.", "ans": "325,7 кПа", "sol": "C = (225 / 342,3) / 5 = 0,1315 моль/л; i = 1; T = 298 К.<br>π = CRT = 0,1315 · 8,314 · 298 = <strong>325,7 кПа</strong>."}, {"id": "p6", "cat": "Коллигативные", "src": "zadachi №6", "q": "Оцените тоничность 20% раствора глюкозы (ρ = 1,08 г/мл) при 310 К (π плазмы = 780 кПа).", "ans": "Гипертонический (π ≈ 3090 кПа)", "sol": "C = (0,20 · 1080) / 180 = 1,20 моль/л (i = 1).<br>π = 1,20 · 8,314 · 310 = <strong>3090 кПа</strong> &gt; 780 кПа → <strong>гипертонический</strong>."}, {"id": "p7", "cat": "Коллигативные", "src": "zadachi №7", "q": "Вычислите π 1,8% раствора MgCl₂ при 25°C (ρ = 0,890 г/мл, α = 80%).", "ans": "1084 кПа", "sol": "ν = 3 → i = 1 + 0,8(3−1) = 2,60. C = (0,018 · 890) / 95,21 = 0,1683 моль/л.<br>π = iCRT = 2,60 · 0,1683 · 8,314 · 298 = <strong>1083,9 кПа</strong>."}, {"id": "p8", "cat": "Коллигативные", "src": "zadachi №8", "q": "Вычислите tзам и ω раствора 10 г глюкозы в 250 г воды (Kк = 1,86 К·кг/моль).", "ans": "tзам = −0,41°C; ω = 3,85%", "sol": "b = (10 / 180) / 0,25 = 0,2222 моль/кг; Δtзам = 1,86 · 0,2222 = 0,413°C → tзам = <strong>−0,41°C</strong>.<br>ω = 10 / 260 · 100% = <strong>3,85%</strong>."}, {"id": "p9", "cat": "Коллигативные", "src": "zadachi №9", "q": "Вычислите tкип и tзам 0,9% раствора NaCl (i = 1,95; Kэ = 0,52; Kк = 1,86).", "ans": "tкип = 100,16°C; tзам = −0,56°C", "sol": "b = (0,9 / 58,44) / 0,0991 = 0,1554 моль/кг.<br>Δtкип = 1,95 · 0,52 · 0,1554 = 0,158°C → <strong>100,16°C</strong>.<br>Δtзам = 1,95 · 1,86 · 0,1554 = 0,564°C → <strong>−0,56°C</strong>."}, {"id": "p9b", "cat": "Коллигативные", "src": "РПД №10 (стр. 35)", "q": "Вычислите tзам раствора 5 г мочевины (CH₄N₂O, M = 60) в 200 г воды (Kк = 1,86).", "ans": "tзам = −0,78°C", "warn": "В РПД на стр. 35 допущена арифметическая ошибка: потеряно умножение на 1,86 (получено 0,42°C вместо 0,775°C)!", "sol": "1) b = (5 / 60) / 0,200 = 0,4167 моль/кг.<br>2) Δtзам = 1,86 · 0,4167 = <strong>0,775°C</strong> → tзам = <strong>−0,78°C</strong>."}, {"id": "p9c", "cat": "Коллигативные", "src": "РПД №11–12 (стр. 36)", "q": "а) π 0,01 М р-ра неэлектролита при 25°C; б) найти i для 0,1 М MgCl₂ при 298 К и π = 691 кПа.", "ans": "а) 24,76 кПа; б) i = 2,79 (в РПД 2,83)", "sol": "а) π = 0,01 · 8,314 · 298 = <strong>24,78 кПа</strong>.<br>б) i = π / (CRT) = 691 / (0,1 · 8,314 · 298) = <strong>2,79</strong> (с 6,91·101,325 = 700 кПа получается 2,83 как в РПД)."}, {"id": "p10", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №10", "q": "Рассчитайте ионную силу раствора, содержащего в 1 л 10 г NaCl и 15 г K₂SO₄.", "ans": "0,429 моль/л", "sol": "C(NaCl) = 0,1711 M; C(K₂SO₄) = 0,0861 M → [K⁺] = 0,1722, [SO₄²⁻] = 0,0861.<br>I = ½(0,1711 + 0,1711 + 0,1722 + 0,0861·4) = <strong>0,429 моль/л</strong>."}, {"id": "p10b", "cat": "pH / Гидролиз / Буферы", "src": "РПД №13 (стр. 36)", "q": "Вычислите ионную силу раствора, содержащего 51,3 г Al₂(SO₄)₃ (M = 342) в 750 мл.", "ans": "3,0 моль/л", "sol": "n = 51,3 / 342 = 0,15 моль; C = 0,15 / 0,75 = 0,20 M.<br>Короткая формула для 2:3 соли: I = 15·C₀ = 15 · 0,20 = <strong>3,0 моль/л</strong>."}, {"id": "p11", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №11", "q": "Какие соли гидролизуются: CaSO₄, CH₃COOK, NaNO₃, AlCl₃? Напишите уравнения и укажите среду.", "ans": "CH₃COOK (щелочная), AlCl₃ (кислая)", "sol": "• CaSO₄, NaNO₃ — не гидролизуются (pH = 7).<br>• CH₃COOK: CH₃COO⁻ + H₂O ↔ CH₃COOH + OH⁻ (щел.).<br>• AlCl₃: Al³⁺ + H₂O ↔ AlOH²⁺ + H⁺ (кисл.)."}, {"id": "p12", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №12", "q": "Найдите Kₕ и h для 0,1 М раствора CH₃COOK (Kа = 1,8·10⁻⁵).", "ans": "Kₕ = 5,56·10⁻¹⁰; h = 7,45·10⁻⁵ (0,0075%)", "sol": "Kₕ = 10⁻¹⁴ / (1,8·10⁻⁵) = <strong>5,56·10⁻¹⁰</strong>.<br>h = √(Kₕ / C) = √(5,56·10⁻⁹) = <strong>7,45·10⁻⁵</strong> (0,0075%). pH = 8,87."}, {"id": "p12b", "cat": "pH / Гидролиз / Буферы", "src": "РПД №16 (стр. 37)", "q": "Определите Kₕ, h и pH 0,02 М раствора HCOONa (Kа(HCOOH) = 1,77·10⁻⁴).", "ans": "Kₕ = 5,65·10⁻¹¹; h = 5,31·10⁻⁵ (0,0053%); pH = 8,03", "warn": "В РПД на стр. 37 ошибка в формуле степени гидролиза: написано √(Kₕ·C) вместо √(Kₕ/C)!", "sol": "Kₕ = 10⁻¹⁴ / (1,77·10⁻⁴) = <strong>5,65·10⁻¹¹</strong>.<br>h = √(Kₕ / C) = √(5,65·10⁻¹¹ / 0,02) = <strong>5,31·10⁻⁵</strong> (0,0053%).<br>pH = 7 + ½(−lg(1,77·10⁻⁴) + lg 0,02) = <strong>8,03</strong>."}, {"id": "p13", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №13", "q": "Вычислите pH 2 М раствора NH₄Cl (K_b = 1,76·10⁻⁵).", "ans": "pH = 4,77", "sol": "pK_b = 4,75; lg 2 = 0,30 → pH = 7 − ½(4,75 − 0,30) = <strong>4,77</strong>."}, {"id": "p14", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №14", "q": "Вычислите pH 0,07 М раствора HCl при γ = 0,72.", "ans": "pH = 1,30", "sol": "a(H⁺) = 0,72 · 0,07 = 0,0504 M → pH = −lg(0,0504) = <strong>1,30</strong>."}, {"id": "p15", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №15", "q": "Рассчитайте pH желудочного сока (0,30% HCl, ρ = 1 г/мл, γ = 1).", "ans": "pH = 1,08", "sol": "C = (0,003 · 1000) / 36,46 = 0,0823 M → pH = −lg(0,0823) = <strong>1,08</strong>."}, {"id": "p15b", "cat": "pH / Гидролиз / Буферы", "src": "РПД №15 (стр. 37)", "q": "Определите pH раствора, в 1 л которого содержится 0,15 г KOH.", "ans": "pH = 11,43 (в РПД 11,48)", "sol": "C = 0,15 / 56,1 = 2,67·10⁻³ M → pOH = −lg(2,67·10⁻³) = 2,57 → pH = 14 − 2,57 = <strong>11,43</strong>."}, {"id": "p16", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №16", "q": "pH ацетатного буфера: 50 мл 0,2 н. CH₃COOH + 25 мл 0,05 н. CH₃COONa (Kа = 1,8·10⁻⁵).", "ans": "pH = 3,84", "sol": "n_к = 0,010 моль; n_соли = 0,00125 моль; pKₐ = 4,745.<br>pH = 4,745 + lg(0,00125 / 0,010) = <strong>3,84</strong>."}, {"id": "p16b", "cat": "pH / Гидролиз / Буферы", "src": "РПД №17 (стр. 37)", "q": "pH буфера из 30 мл 0,1 М CH₃COOH и 50 мл 0,3 М CH₃COOK (Kа = 1,74·10⁻⁵).", "ans": "pH = 5,46", "sol": "C_к = 3/80 = 0,0375 M; C_соли = 15/80 = 0,1875 M.<br>[H⁺] = 1,74·10⁻⁵ · (0,0375 / 0,1875) = 3,48·10⁻⁶ → pH = <strong>5,46</strong>."}, {"id": "p17", "cat": "pH / Гидролиз / Буферы", "src": "zadachi №17", "q": "Буферная ёмкость по кислоте: 50 мл буфера + 2 мл 0,8 М HCl, pH изменился с 7,3 до 7,0.", "ans": "B = 0,107 моль-экв/л", "sol": "B = (0,8 · 0,002) / (1 · 0,05 · 0,3) = <strong>0,107 моль-экв/л</strong>."}, {"id": "p17b", "cat": "pH / Гидролиз / Буферы", "src": "РПД №18 (стр. 38)", "q": "Буферная ёмкость по кислоте: 40 мл буфера + 15 мл 0,1 М HCl, ΔpH = 1.", "ans": "B = 0,0375 моль-экв/л", "sol": "n(HCl) = 0,015 · 0,1 = 0,0015 моль → B = 0,0015 / (0,04 · 1) = <strong>0,0375 моль-экв/л</strong>."}, {"id": "p18", "cat": "ПР / Комплексы / ОВР", "src": "zadachi №18", "q": "Образуется ли осадок при смешивании равных объёмов 0,1 М K₂SO₄ и 0,001 М SrCl₂? Kₛ(SrSO₄) = 3,2·10⁻⁷.", "ans": "Да (Пc = 2,5·10⁻⁵ > Kₛ)", "sol": "Равные объёмы → концентрации ÷2: [SO₄²⁻] = 0,05; [Sr²⁺] = 5·10⁻⁴.<br>Пc = 0,05 · 5·10⁻⁴ = <strong>2,5·10⁻⁵</strong> &gt; 3,2·10⁻⁷ → осадок выпадает."}, {"id": "p18b", "cat": "ПР / Комплексы / ОВР", "src": "РПД №20 (стр. 39)", "q": "Выпадет ли осадок Ca₃(PO₄)₂ при смешении равных объёмов 2,0·10⁻⁶ М CaCl₂ и 1,0·10⁻⁶ М Na₃PO₄? Kₛ = 2,0·10⁻²⁹.", "ans": "Нет (Пc = 2,5·10⁻³¹ < Kₛ)", "sol": "÷2: [Ca²⁺] = 1,0·10⁻⁶; [PO₄³⁻] = 5,0·10⁻⁷.<br>Пc = [Ca²⁺]³[PO₄³⁻]² = (10⁻⁶)³·(5·10⁻⁷)² = <strong>2,5·10⁻³¹</strong> &lt; 2,0·10⁻²⁹ → осадок НЕ выпадает."}, {"id": "p19", "cat": "ПР / Комплексы / ОВР", "src": "zadachi №19", "q": "[Ag⁺] в 0,05 М K[Ag(CN)₂] при [CN⁻] = 0,01 М (Kнест = 1·10⁻²¹).", "ans": "5,0·10⁻¹⁹ моль/л", "sol": "[Ag⁺] = Kнест · C / [CN⁻]² = (10⁻²¹ · 0,05) / (0,01)² = <strong>5,0·10⁻¹⁹ моль/л</strong>."}, {"id": "p20", "cat": "ПР / Комплексы / ОВР", "src": "zadachi №20", "q": "[Fe³⁺] в 0,5 М (NH₄)₃[FeF₆] при [F⁻] = 0,1 М (Kнест = 7,9·10⁻¹⁷).", "ans": "3,95·10⁻¹¹ моль/л", "sol": "[Fe³⁺] = Kнест · C / [F⁻]⁶ = (7,9·10⁻¹⁷ · 0,5) / 10⁻⁶ = <strong>3,95·10⁻¹¹ моль/л</strong>."}, {"id": "p21", "cat": "ПР / Комплексы / ОВР", "src": "РПД №19 (стр. 38)", "q": "В 1 л насыщенного р-ра AgBr содержится 8,8·10⁻⁷ г AgBr. Вычислите Kₛ(AgBr).", "ans": "Kₛ = 2,2·10⁻¹⁷", "sol": "S = 8,8·10⁻⁷ / 188 = 4,68·10⁻⁹ M → Kₛ = S² = <strong>2,2·10⁻¹⁷</strong>."}, {"id": "p22", "cat": "ПР / Комплексы / ОВР", "src": "РПД №21 (стр. 39)", "q": "[Ag⁺] в 1 л 0,01 М [Ag(NH₃)₂]Cl, Kнест = 9,3·10⁻⁸.", "ans": "6,15·10⁻⁴ моль/л*", "warn": "В РПД на стр. 40 в расчёте подставлено 9,3·10⁻⁷ (опечатка на порядок → там ответ 1,32·10⁻³ моль/л).", "sol": "Kнест = 4x³ / 0,01 → x = ∛(9,3·10⁻⁸ · 0,01 / 4) = <strong>6,15·10⁻⁴ моль/л</strong>."}, {"id": "p23", "cat": "ПР / Комплексы / ОВР", "src": "РПД №22 (стр. 40)", "q": "Можно ли окислить H₂S раствором FeCl₃? E°(Fe³⁺/Fe²⁺)=0,77 В; E°(S⁰/S²⁻)=0,14 В.", "ans": "Да, ΔE = +0,63 В > 0", "sol": "ΔE = E_ox − E_red = 0,77 − 0,14 = <strong>+0,63 В &gt; 0</strong> → реакция возможна (2Fe³⁺ + H₂S → 2Fe²⁺ + S↓ + 2H⁺)."}, {"id": "p24", "cat": "Кинетика / Термодинамика", "src": "zadachi №21", "q": "γ = 2,25. Как изменится скорость при охлаждении с 60°C до 10°C?", "ans": "Уменьшится в 57,7 раза", "sol": "v₆₀/v₁₀ = 2,25⁵ = <strong>57,67</strong> (уменьшится в 57,7 раза)."}, {"id": "p24b", "cat": "Кинетика / Термодинамика", "src": "РПД №6 (стр. 33)", "q": "При нагревании от 20°C до 40°C скорость возросла в 6 раз. Найдите γ.", "ans": "γ = 2,45", "sol": "γ² = 6 → γ = √6 = <strong>2,45</strong>."}, {"id": "p25", "cat": "Кинетика / Термодинамика", "src": "zadachi №22", "q": "N₂O₄ ↔ 2NO₂, Cисх = 0,04 M, диссоциировало 55%. Найдите Kр.", "ans": "Kр = 0,108 моль/л", "sol": "C_прор = 0,022; [N₂O₄] = 0,018; [NO₂] = 0,044 → Kр = 0,044² / 0,018 = <strong>0,108 моль/л</strong>."}, {"id": "p25b", "cat": "Кинетика / Термодинамика", "src": "РПД №4 (стр. 33)", "q": "N₂O₄ ↔ 2NO₂, Cисх = 0,08 M, диссоциировало 60%. Найдите Kр.", "ans": "Kр = 0,288 моль/л", "sol": "C_прор = 0,048; [N₂O₄] = 0,032; [NO₂] = 0,096 → Kр = 0,096² / 0,032 = <strong>0,288 моль/л</strong>."}, {"id": "p25c", "cat": "Кинетика / Термодинамика", "src": "РПД №5 (стр. 33)", "q": "N₂O₄ ↔ 2NO₂, равновесные [N₂O₄] = 0,04 M, [NO₂] = 0,05 M. Найдите Kр и Cисх(N₂O₄).", "ans": "Kр = 0,0625 моль/л; Cисх = 0,065 моль/л", "warn": "В РПД в строке ответа опечатка (0,025 моль/л — это только прореагировавшая часть!).", "sol": "Kр = 0,05² / 0,04 = <strong>0,0625 M</strong>; C_прор = 0,05/2 = 0,025 M → Cисх = 0,04 + 0,025 = <strong>0,065 M</strong>."}, {"id": "p26", "cat": "Кинетика / Термодинамика", "src": "zadachi №23", "q": "H₂ + I₂ = 2HI, k = 5·10⁸ л/(моль·с). Скорость при [H₂] = 0,005 M, [I₂] = 0,01 M?", "ans": "2,5·10⁴ моль/(л·с)", "sol": "v = 5·10⁸ · 0,005 · 0,01 = <strong>2,5·10⁴ моль/(л·с)</strong>."}, {"id": "p26b", "cat": "Кинетика / Термодинамика", "src": "РПД №8 (стр. 34)", "q": "CO + Cl₂ = COCl₂ (C₀(CO)=0,3; C₀(Cl₂)=0,2). Как изменится v: а) при CO→1,2 и Cl₂→0,6; б) когда прореагирует 75% Cl₂?", "ans": "а) ↑ в 12 раз; б) ↓ в 8 раз", "sol": "а) CO ↑ в 4 раза, Cl₂ ↑ в 3 раза → v ↑ в 4·3 = <strong>12 раз</strong>.<br>б) Прор. 0,15 M → ост. [Cl₂] = 0,05; [CO] = 0,15. v₀/v₂ = (0,3·0,2)/(0,15·0,05) = 0,06/0,0075 = <strong>8 раз</strong>."}, {"id": "p27", "cat": "Кинетика / Термодинамика", "src": "zadachi №24", "q": "ΔH°, ΔS°, ΔG° усвоения глюкозы: C₆H₁₂O₆ + 6O₂ = 6CO₂ + 6H₂O.", "ans": "ΔH° = −2804,8 кДж; ΔS° = +260,9 Дж/К; ΔG° = −2881,2 кДж", "sol": "ΔH° = (6·(−393,78)+6·(−286,02))−(−1274) = <strong>−2804,8 кДж/моль</strong>.<br>ΔG° = (6·(−394,64)+6·(−237,40))−(−911) = <strong>−2881,24 кДж/моль</strong>.<br>ΔS° = (6·213,82+6·70)−(212+6·205,01) = <strong>+260,86 Дж/(моль·К)</strong>."}, {"id": "p27b", "cat": "Кинетика / Термодинамика", "src": "РПД №1 (стр. 32)", "q": "ΔH° и ΔS° усвоения сахарозы: C₁₂H₂₂O₁₁ + 12O₂ = 12CO₂ + 11H₂O.", "ans": "ΔH° = −5648 кДж/моль; ΔS° = +518 Дж/(моль·К)", "sol": "ΔH° = [12·(−393,5)+11·(−286)] − (−2220) = <strong>−5648 кДж/моль</strong>.<br>ΔS° = (12·214+11·70) − (360+12·205) = <strong>+518 Дж/(моль·К)</strong>."}, {"id": "p28", "cat": "Кинетика / Термодинамика", "src": "zadachi №25", "q": "Калорийность 200 г молока (белки 5%, жиры 2,5%, углеводы 4,5%).", "ans": "123,9 ккал", "sol": "m(б)=10, m(ж)=5, m(у)=9 → Q = (10+9)·4,1 + 5·9,2 = <strong>123,9 ккал</strong>."}, {"id": "p28b", "cat": "Кинетика / Термодинамика", "src": "РПД №3 (стр. 32)", "q": "Калорийность 200 г молока (белки 3,3%, жиры 3,7%, углеводы 4,7%).", "ans": "133,68 ккал", "sol": "m(б)=6,6, m(ж)=7,4, m(у)=9,4 → Q = (6,6+9,4)·4,1 + 7,4·9,2 = <strong>133,68 ккал</strong>."}, {"id": "p29", "cat": "Кинетика / Термодинамика", "src": "zadachi №26", "q": "ΔG° гидратации сывороточного альбумина при 25°C (ΔH°=−6,08 кДж, ΔS°=−5,85 Дж/К*).", "ans": "−4,34 кДж/моль", "warn": "В zadachi_khimia.docx опечатка в единице ΔS: «кДж» вместо «Дж»/(моль·К)!", "sol": "ΔG° = −6,08 − 298·(−0,00585) = <strong>−4,34 кДж/моль</strong> (&lt;0 → самопроизвольно)."}, {"id": "p29b", "cat": "Кинетика / Термодинамика", "src": "РПД №2 (стр. 32)", "q": "ΔG° гидратации яичного альбумина при 25°C (ΔH°=−6,58 кДж, ΔS°=−9,5 Дж/К).", "ans": "−3,75 кДж/моль", "sol": "ΔG° = −6,58 − 298·(−0,0095) = <strong>−3,75 кДж/моль</strong> (ΔH°&lt;0 помогает, ΔS°&lt;0 мешает)."}, {"id": "p30", "cat": "Кинетика / Термодинамика", "src": "РПД №7 (стр. 34)", "q": "Изотоп ¹³¹I (τ₀,₅ = 8 сут), 0,02 г. а) Остаток через 30 сут; б) время распада 99%.", "ans": "а) 1,49·10⁻³ г (7,43%); б) 53,2 сут", "warn": "В РПД пропущено 10⁻² в показателе экспоненты, но итоговые числа верные!", "sol": "k = 0,693 / 8 = 0,0866 сут⁻¹. а) 0,02·e<sup>−0,0866·30</sup> = <strong>0,001486 г (7,43%)</strong>. б) −ln(0,01)/0,0866 = <strong>53,15 сут</strong>."}, {"id": "p31", "cat": "Адсорбция / Коллоиды", "src": "zadachi №27", "q": "σ(ПАВ) при 0,035 M и 295 К равно 5,34·10⁻² (σ₀ = 7,28·10⁻²). Адсорбция при C = 0,015 M?", "ans": "3,39·10⁻⁶ моль/м²", "sol": "Δσ = −0,0194 Н/м → Г = −(−0,0194/0,035)·(0,015/(8,314·295)) = <strong>3,39·10⁻⁶ моль/м²</strong>."}, {"id": "p31b", "cat": "Адсорбция / Коллоиды", "src": "РПД №23 (стр. 40)", "q": "σ(ПАВ) при 0,056 M и 293 К равно 4,33·10⁻² (σ₀ = 7,28·10⁻²). Адсорбция при C = 0,028 M?", "ans": "6,06·10⁻⁶ моль/м²", "sol": "Δσ = −0,0295 Н/м → Г = −(−0,0295/0,056)·(0,028/(8,314·293)) = <strong>6,06·10⁻⁶ моль/м²</strong>."}, {"id": "p32", "cat": "Адсорбция / Коллоиды", "src": "zadachi №28", "q": "Адсорбция CH₃COOH из 0,5 л 25 г угля (C₀=1,5 M, Cр=0,5 M). Г и степень адсорбции?", "ans": "Г = 0,02 моль/г; 66,7%", "sol": "Г = (1,5−0,5)·0,5 / 25 = <strong>0,02 моль/г</strong>; степень = 1/1,5 · 100% = <strong>66,67%</strong>."}, {"id": "p32b", "cat": "Адсорбция / Коллоиды", "src": "Билет №0 / РПД №24", "q": "50 мл 0,1 М CH₃COOH + 2 г угля. На 10 мл фильтрата пошло 15 мл 0,05 М KOH. Найдите Г.", "ans": "6,25·10⁻⁴ моль/г", "warn": "В РПД на стр. 41 опечатка «50 мл = 0,005 л», но сам ответ получен верно для 0,05 л!", "sol": "Cр = (0,05 · 15) / 10 = 0,075 M.<br>Г = (0,1 − 0,075) · 0,05 / 2 = <strong>6,25·10⁻⁴ моль/г</strong> (= 0,625 ммоль/г)."}, {"id": "p33", "cat": "Адсорбция / Коллоиды", "src": "zadachi №29", "q": "Мицелла AgI из 50 мл 0,005 М KI + 30 мл 0,004 М AgNO₃.", "ans": "{[mAgI · nI⁻ · (n−x)K⁺]ˣ⁻ · xK⁺}", "sol": "n(KI) = 0,00025 &gt; n(AgNO₃) = 0,00012 → избыток KI, ПОИ = <strong>I⁻</strong> (отрицат. гранула)."}, {"id": "p33b", "cat": "Адсорбция / Коллоиды", "src": "РПД №25 (стр. 41)", "q": "Мицелла AgBr из 40 мл 0,004 М AgNO₃ + 10 мл 0,008 М KBr.", "ans": "{[mAgBr · nAg⁺ · (n−x)NO₃⁻]ˣ⁺ · xNO₃⁻}", "sol": "n(AgNO₃) = 0,00016 &gt; n(KBr) = 0,00008 → избыток AgNO₃, ПОИ = <strong>Ag⁺</strong> (положит. гранула)."}, {"id": "p34", "cat": "Адсорбция / Коллоиды", "src": "РПД №26 (стр. 42)", "q": "Коагуляция 10 мл Fe(OH)₃ от 2 мл 1,25 мМ Na₂SO₄. Найдите Cпор и КС.", "ans": "Cпор = 0,208 ммоль/л; КС = 4,8 л/ммоль (4800 л/моль)", "warn": "В РПД на стр. 42 путаница размерностей: 1/0,208 ммоль⁻¹ = 4,8 л/ммоль (= 4800 л/моль), а не 4,8 л/моль.", "sol": "Cпор = (1,25·2)/(10+2) = <strong>0,208 ммоль/л</strong>; КС = 1/0,208 = <strong>4,8 л/ммоль</strong>."}, {"id": "p34b", "cat": "Адсорбция / Коллоиды", "src": "РПД №27 (стр. 42)", "q": "Объём 0,1 М BaCl₂ для коагуляции 1000 мл золя берлинской лазури (γ = 2,6·10⁻² моль/л).", "ans": "0,351 л = 351 мл*", "warn": "Грубая арифметическая ошибка в РПД на стр. 42: написано «0,27 мл», но 0,026 / (0,1 − 0,026) = 0,351 л (351 мл)!", "sol": "Vэл = (γ · Vзоля) / (Cэл − γ) = (0,026 · 1,0) / (0,1 − 0,026) = 0,026 / 0,074 = <strong>0,351 л = 351 мл</strong>."}];
+const QUIZ = [{"src": "Билет №0", "q": "Как изменяется константа равновесия при повышении температуры?", "opts": ["уменьшается", "увеличивается для эндотермических и уменьшается для экзотермических", "увеличивается", "увеличивается для экзотермических и уменьшается для эндотермических"], "a": 1, "exp": "По принципу Ле-Шателье и изобаре Вант-Гоффа."}, {"src": "Билет №0", "q": "Для смещения SO₂(г)+Cl₂(г)↔SO₂Cl₂(г), ΔH<0 вправо нужно…", "opts": ["понизить давление", "понизить C(SO₂)", "понизить температуру", "ввести катализатор"], "a": 2, "exp": "Реакция экзотермическая — охлаждение смещает вправо."}, {"src": "Билет №0", "q": "Наибольшее количество теплоты выделяется в процессе:", "opts": ["O₂+½O₂=O₃, ΔH°=+142 кДж", "H₂+½O₂=H₂O(ж), ΔH°=−286 кДж", "H₂+½O₂=H₂O(т), ΔH°=−292 кДж", "HCl=½H₂+½Cl₂, ΔH°=+92 кДж"], "a": 2, "exp": "Самая отрицательная ΔH° (−292 кДж)."}, {"src": "Билет №0", "q": "Период полупревращения реакции первого порядка:", "opts": ["1/(c₀k)", "c₀/(2k)", "ln2/k"], "a": 2, "exp": "τ₀,₅ = ln2/k ≈ 0,693/k."}, {"src": "Билет №0", "q": "Моляльная концентрация рассчитывается по формуле:", "opts": ["c(fX)=n(fX)/V", "b(X)=n(X)/mр-ля", "c(X)=n(X)/V", "ω=m(X)/mр-ра"], "a": 1, "exp": "Моли на 1 кг чистого растворителя."}, {"src": "Билет №0", "q": "Выберите кислоту по протолитической теории:", "opts": ["HCl", "OH⁻", "SO₃²⁻", "CO₃²⁻", "NH₃"], "a": 0, "exp": "Донор протона H⁺."}, {"src": "Билет №0", "q": "Запись «3М раствор глюкозы» означает:", "opts": ["3 моль в 1 л раствора", "3 моль в 100 мл", "3 моль в 1 кг", "3 моль в 100 г"], "a": 0, "exp": "Молярная концентрация = моль/л."}, {"src": "Билет №0", "q": "Слабощелочную реакцию при растворении в воде даёт:", "opts": ["NH₃", "CO₂", "SO₂", "H₂S"], "a": 0, "exp": "NH₃ + H₂O ↔ NH₄⁺ + OH⁻."}, {"src": "Билет №0", "q": "В присутствии одноимённого иона растворимость малораств. электролита:", "opts": ["повышается", "понижается", "не изменяется"], "a": 1, "exp": "Равновесие смещается в сторону осадка."}, {"src": "Билет №0", "q": "Роль H₂S в ОВР (учитывать S):", "opts": ["окислитель", "восстановитель", "двойственность"], "a": 1, "exp": "Сера в минимальной с.о. (−2)."}, {"src": "Билет №0", "q": "В нейтральной среде KMnO₄ восстанавливается до:", "opts": ["MnO₂", "Mn", "K₂MnO₄", "Mn²⁺"], "a": 0, "exp": "Бурый осадок MnO₂ (Mn⁺⁴)."}, {"src": "Билет №0", "q": "Степень окисления кислорода в H₂O₂:", "opts": ["−2", "−1", "0", "+1", "+2"], "a": 1, "exp": "В пероксидах O⁻¹."}, {"src": "Билет №0", "q": "H₇[P(V₂O₆)] относится к классу:", "opts": ["комплексных кислот", "комплексных солей", "комплексных оснований", "гидроксокомплексов"], "a": 0, "exp": "Внешняя сфера — H⁺."}, {"src": "Билет №0", "q": "Заряд комплексообразователя в [Pt(NH₃)₄]Cl₂:", "opts": ["2−", "0", "2+", "4+"], "a": 2, "exp": "NH₃ нейтрален, Cl₂ = −2 → Pt²⁺."}, {"src": "Билет №0", "q": "Лиганды в [CrSO₄(H₂O)₄]Cl:", "opts": ["SO₄²⁻, Cl⁻", "Cl⁻, H₂O", "Cr³⁺, SO₄²⁻", "SO₄²⁻, H₂O"], "a": 3, "exp": "Частицы во внутренней сфере кроме Cr³⁺."}, {"src": "Билет №0", "q": "Поверхностная активность зависит от:", "opts": ["длины углеводородной цепи", "поперечного сечения цепи", "формы сосуда"], "a": 0, "exp": "Правило Дюкло–Траубе."}, {"src": "Билет №0", "q": "Мицеллы {m[Al(OH)₃]nAl³⁺(n−x)Cl⁻}ˣ⁺·xCl⁻ получаются при равных V, если C(AlCl₃)… C(NH₄OH):", "opts": ["ниже", "равна", "выше"], "a": 2, "exp": "ПОИ — Al³⁺, значит AlCl₃ в избытке."}, {"src": "Билет №0", "q": "Проникновение молекул в структуру мицелл называется:", "opts": ["солюбилизацией", "высаливанием", "коагуляцией", "коацервацией"], "a": 0, "exp": "Коллоидное растворение внутри мицелл ПАВ."}, {"src": "Билет №0", "q": "Изучение формы и размеров коллоидных частиц:", "opts": ["нефелометрия", "тиксотропия", "турбидиметрия", "ультрамикроскопия"], "a": 3, "exp": "Метод наблюдения рассеивающих частиц."}, {"src": "РПД / ФОС", "q": "Химическая кинетика — это наука:", "opts": ["о скоростях химических реакций", "только о равновесии", "только о тепловых эффектах"], "a": 0, "exp": "Скорости и механизмы реакций."}, {"src": "РПД / ФОС", "q": "Какая реакция с указанными Eₐ (кДж/моль) идёт МЕДЛЕННЕЕ?", "opts": ["70", "100", "40", "50"], "a": 1, "exp": "Наибольший барьер активации (100)."}, {"src": "РПД / ФОС", "q": "Молярная концентрация эквивалента показывает, сколько:", "opts": ["моль эквивалента в 1 л раствора", "моль вещества в 1 л", "моль в 1 кг", "моль эквивалента в 1 кг"], "a": 0, "exp": "C(fX) = n(fX)/V(л)."}, {"src": "РПД / ФОС", "q": "Протолитические реакции — это:", "opts": ["перенос электронов", "передача протона между частицами", "реакции солей с водой", "обмен кислот и оснований"], "a": 1, "exp": "Кислотно-основные реакции переноса H⁺."}, {"src": "РПД / ФОС", "q": "Формула гидроксилапатита в костной ткани:", "opts": ["Ca₃(PO₄)₂", "Ca₅(PO₄)₃F", "Ca₁₀(PO₄)₆(OH)₂"], "a": 2, "exp": "Или сокращённо Ca₅(PO₄)₃OH."}, {"src": "РПД / ФОС", "q": "pH буферных растворов рассчитывают по уравнению:", "opts": ["Дебая–Хюккеля", "Хартри–Фока", "Гендерсона–Хассельбаха", "Кубелки–Мунка"], "a": 2, "exp": "pH = pKₐ + lg(Cсоли/Cкислоты)."}, {"src": "РПД / ФОС", "q": "Окислитель — это атом, который:", "opts": ["отдаёт ē и понижает с.о.", "принимает ē и понижает с.о.", "принимает ē и повышает с.о.", "отдаёт ē и повышает с.о."], "a": 1, "exp": "Сам восстанавливается."}, {"src": "РПД / ФОС", "q": "Три типа ОВР:", "opts": ["обмена, разложения, соединения", "молекулярные, ионные, электронные", "межмолекулярные, внутримолекулярные, диспропорционирования"], "a": 2, "exp": "Классификация по расположению атомов."}, {"src": "РПД / ФОС", "q": "Роль PbO₂ в ОВР (учитывать Pb):", "opts": ["восстановитель", "окислитель", "двойственность", "никакую"], "a": 1, "exp": "Pb⁺⁴ — высшая степень окисления."}, {"src": "РПД / ФОС", "q": "Степень окисления Mn в KMnO₄:", "opts": ["+3", "+5", "+7"], "a": 2, "exp": "+1+x−8=0 → +7."}, {"src": "РПД / ФОС", "q": "По природе лигандов K₂[CdI₄] — это:", "opts": ["ацидокомплекс", "смешанный π-комплекс", "катионный комплекс", "аквакомплекс"], "a": 0, "exp": "I⁻ — ацидолиганд (а по знаку заряда — анионный)."}, {"src": "РПД / ФОС", "q": "Заряд КО и комплексного иона в K₂[CdI₄]:", "opts": ["Cd: +2; [CdI₄]: 2−", "Cd: +4; [CdI₄]: 2−", "Cd: +2; [CdI₄]: 4−", "Cd: 0; [CdI₄]: 2+"], "a": 0, "exp": "2K⁺ и [CdI₄]²⁻."}, {"src": "РПД / ФОС", "q": "Молекулы на границе раздела фаз обладают:", "opts": ["большей энергией", "меньшей энергией", "одинаковой энергией"], "a": 0, "exp": "Избыток поверхностной энергии Гиббса."}, {"src": "РПД / ФОС", "q": "Лиофильные системы отличаются … взаимодействием фазы и среды:", "opts": ["слабым", "сильным", "средним"], "a": 1, "exp": "Обратимы и устойчивы."}, {"src": "РПД / ФОС", "q": "Раствор NaCl относится к системам:", "opts": ["грубодисперсным", "коллоидным", "молекулярно-дисперсным", "ионно-дисперсным"], "a": 3, "exp": "Диссоциирует на Na⁺ и Cl⁻."}, {"src": "РПД / ФОС", "q": "0,01–0,1% раствор KMnO₄ применяют для:", "opts": ["смазывания ожогов", "полоскания горла и промывания желудка", "прижигания", "инъекций"], "a": 1, "exp": "5% — для ожогов и наружной остановки крови."}, {"src": "РПД / ФОС", "q": "Порядок увеличения основности гидроксидов: 1)Be 2)Ca 3)Sr 4)Mg 5)Ba", "opts": ["14235", "53241", "12435", "41235"], "a": 0, "exp": "Сверху вниз по IIA группе."}, {"src": "РПД / ФОС", "q": "Порядок усиления металлических свойств: 1)Cd 2)Zn 3)Hg", "opts": ["123", "213", "312", "231"], "a": 1, "exp": "Сверху вниз по IIB группе."}, {"src": "РПД / ФОС", "q": "Порядок увеличения электроотрицательности: 1)Cl 2)Si 3)F", "opts": ["123", "213", "312", "231"], "a": 1, "exp": "Si < Cl < F."}, {"src": "РПД / ФОС", "q": "Порядок увеличения числа внешн. ē: 1)P 2)S 3)Mg", "opts": ["123", "312", "321", "213"], "a": 1, "exp": "Mg(2) < P(5) < S(6)."}, {"src": "РПД / ФОС", "q": "Порядок возрастания pH: 1)HCl 2)KOH 3)NaCl 4)CH₃COOH", "opts": ["1342", "1432", "4132", "2341"], "a": 1, "exp": "Сильн. к-та < слаб. к-та < нейтр. < щёлочь."}, {"src": "РПД / ФОС", "q": "pH раствора при [OH⁻] = 2,75·10⁻⁹:", "opts": ["5,44", "8,56", "6,12", "4,20"], "a": 0, "exp": "pOH = 8,56 → pH = 14 − 8,56 = 5,44."}, {"src": "РПД / ФОС", "q": "Массовая доля NaCl (50 г NaCl + 300 мл воды):", "opts": ["16,7%", "14,3%", "6%", "7%"], "a": 1, "exp": "50 / 350 = 14,3%."}, {"src": "РПД / ФОС", "q": "Массовая доля йода в KI (Mr=166, Ar(I)=127):", "opts": ["56,5%", "67,2%", "76,5% (~77%)", "83,1%"], "a": 2, "exp": "127/166 = 0,765."}, {"src": "РПД / ФОС", "q": "Добавление щёлочи к CO₃²⁻ + H₂O ↔ HCO₃⁻ + OH⁻ смещает равновесие:", "opts": ["вправо", "влево", "не смещает"], "a": 1, "exp": "↑[OH⁻] → влево по Ле-Шателье."}, {"src": "РПД / ФОС", "q": "Раздел фармакологии о всасывании, распределении, метаболизме и выведении лекарств:", "opts": ["фармакодинамика", "фармакокинетика", "токсикология"], "a": 1, "exp": "ADME изучает фармакокинетика."}, {"src": "Ч.1 Термо/Кинет.", "q": "Состояние с постоянными свойствами ПРИ НАЛИЧИИ потоков вещества и энергии:", "opts": ["равновесное", "стационарное", "переходное", "изолированное"], "a": 1, "exp": "Характеристика живого организма."}, {"src": "Ч.1 Термо/Кинет.", "q": "К гомогенным системам относится:", "opts": ["молоко", "кровь", "воздух", "смесь воды и льда"], "a": 2, "exp": "Воздух — однофазная газовая смесь."}, {"src": "Ч.1 Термо/Кинет.", "q": "В изотермическом процессе:", "opts": ["ΔV = 0", "ΔP = 0", "ΔT = 0", "ΔQ = 0"], "a": 2, "exp": "Постоянная температура."}, {"src": "Ч.1 Термо/Кинет.", "q": "От чего НЕ зависит термодинамическая константа равновесия?", "opts": ["температуры", "природы реакции", "концентрации", "природы реагентов"], "a": 2, "exp": "Только от природы веществ и T!"}, {"src": "Ч.1 Термо/Кинет.", "q": "Математическое выражение 2-го начала термодинамики:", "opts": ["ΔS > 0", "S = ΔH/T", "dS ≥ δQ/T", "dS = δQ/T"], "a": 2, "exp": "Равенство — обратимый, > — необратимый процесс."}, {"src": "Ч.1 Термо/Кинет.", "q": "Процесс поглощения тепла называют:", "opts": ["экзотермическим", "изотермическим", "эндотермическим", "изобарическим"], "a": 2, "exp": "ΔH > 0, поглощение теплоты."}, {"src": "Ч.1 Термо/Кинет.", "q": "Прибор для измерения тепловых эффектов:", "opts": ["колориметр", "калориметр", "калорифер", "ваттметр"], "a": 1, "exp": "Калориметр (от «калория»), колориметр — оптический."}, {"src": "Ч.1 Термо/Кинет.", "q": "Какое значение может иметь термодинамический КПД?", "opts": ["100%", "< 100%", "> 100%"], "a": 1, "exp": "Следствие 2-го закона термодинамики."}, {"src": "Ч.1 Термо/Кинет.", "q": "При каком условии реакция НЕ может идти самопроизвольно?", "opts": ["ΔS > 0", "ΔG < 0", "ΔH = 0", "ΔG > 0"], "a": 3, "exp": "При ΔG > 0 процесс эндергонический."}, {"src": "Ч.1 Термо/Кинет.", "q": "Правило фаз Гиббса:", "opts": ["К = С+2−Ф", "С = К+2−Ф", "Ф = К+2−С", "К = С+2+Ф"], "a": 1, "exp": "Число степеней свободы С = К − Ф + 2."}, {"src": "Ч.1 Термо/Кинет.", "q": "Сумма степеней концентраций в кинетическом уравнении:", "opts": ["молекулярность", "порядок реакции"], "a": 1, "exp": "Молекулярность — по элементарной стадии."}, {"src": "Ч.1 Термо/Кинет.", "q": "Кислотный гидролиз этилацетата (избыток воды):", "opts": ["бимолекулярная, псевдопервого порядка", "мономолекулярная, 1-го порядка", "бимолекулярная, 2-го порядка"], "a": 0, "exp": "[H₂O] ≈ const включается в k."}, {"src": "Ч.1 Термо/Кинет.", "q": "Период полупревращения реакции 2-го порядка:", "opts": ["1/(kc₀)", "ln2/k", "c₀/(2k)"], "a": 0, "exp": "Зависит обратно от c₀."}, {"src": "Ч.1 Термо/Кинет.", "q": "Реакции с многократным повторением цикла активных частиц:", "opts": ["сопряжённые", "цепные", "последовательные", "параллельные"], "a": 1, "exp": "С участием свободных радикалов."}, {"src": "Ч.1 Термо/Кинет.", "q": "Если Δt = +40°C и скорость выросла в 16 раз, γ равен:", "opts": ["4", "2", "3", "5"], "a": 1, "exp": "γ⁴ = 16 → γ = 2."}, {"src": "Ч.1 Термо/Кинет.", "q": "Принцип Ле-Шателье: равновесие смещается в сторону:", "opts": ["катализатора", "экзотермической", "усиления воздействия", "ослабления внешнего воздействия"], "a": 3, "exp": "Компенсация внешнего воздействия."}, {"src": "Ч.2 Равновесия", "q": "Среди перечисленных к растворам НЕ относится (чистое вещество):", "opts": ["соляная к-та", "плавиковая к-та", "сероводородная к-та", "ортофосфорная к-та"], "a": 3, "exp": "Чистая H₃PO₄ — твёрдые кристаллы."}, {"src": "Ч.2 Равновесия", "q": "На растворимость твёрдых веществ НЕ влияет:", "opts": ["температура", "природа в-ва", "природа растворителя", "давление"], "a": 3, "exp": "Давление существенно лишь для газов."}, {"src": "Ч.2 Равновесия", "q": "В 1 л 3,42 г Al₂(SO₄)₃ (Mr=342). Концентрация Al³⁺ (моль/л):", "opts": ["0,1", "0,01", "0,02", "0,03"], "a": 2, "exp": "C(соли) = 0,01 → 2 Al³⁺ = 0,02 M."}, {"src": "Ч.2 Равновесия", "q": "Объём 2 М NaCl для приготовления 100 мл 0,5 М NaCl:", "opts": ["20 мл", "10 мл", "25 мл", "50 мл"], "a": 2, "exp": "V₁ = 0,5·100 / 2 = 25 мл."}, {"src": "Ч.2 Равновесия", "q": "К 250 г раствора (25 г K₂SO₄) добавили 250 мл воды. Массовая доля:", "opts": ["выросла в 2 раза", "уменьшилась в 2,1 раза", "уменьшилась в 2 раза", "не изменилась"], "a": 2, "exp": "Масса раствора выросла с 250 до 500 г."}, {"src": "Ч.2 Равновесия", "q": "Понижение tзам раствора сахарозы (неэлектролит):", "opts": ["CRT", "iCRT", "Kк·b", "i·Kк·b", "Kэ·b"], "a": 2, "exp": "i = 1, криоскопическая константа Kк (ε в пособии)."}, {"src": "Ч.2 Равновесия", "q": "Смоpщивание клеток в гипертоническом растворе:", "opts": ["плазмолиз", "цитолиз", "изоосмия", "эндоосмос"], "a": 0, "exp": "Из-за экзоосмоса (выхода воды)."}, {"src": "Ч.2 Равновесия", "q": "Кто автор классической теории электролитической диссоциации?", "opts": ["Менделеев", "Аррениус", "Дебай", "Хюккель"], "a": 1, "exp": "Сванте Аррениус (1887)."}, {"src": "Ч.2 Равновесия", "q": "По теории Льюиса, акцепторы электронной пары называются:", "opts": ["амфотерными", "основаниями", "кислотами", "амфолитами"], "a": 2, "exp": "Кислоты Льюиса (BF₃, AlCl₃, ионы d-металлов)."}, {"src": "Ч.2 Равновесия", "q": "Вещества, способные присоединять протон H⁺:", "opts": ["основания", "амфотерные", "кислоты"], "a": 0, "exp": "Основания Брёнстеда–Лоури."}, {"src": "Ч.2 Равновесия", "q": "Введение H⁺ в раствор CH₃COOH её диссоциацию:", "opts": ["не изменяет", "ослабляет", "усиливает"], "a": 1, "exp": "Эффект одноимённого иона смещает равновесие влево."}, {"src": "Ч.2 Равновесия", "q": "Ионное произведение воды Kw при 25°C равно:", "opts": ["1,0·10⁻¹⁴", "6,02·10²³", "0,059", "1,76·10⁻⁵"], "a": 0, "exp": "Kw = [H⁺][OH⁻] = 10⁻¹⁴."}, {"src": "Ч.2 Равновесия", "q": "Лакмус синеет в растворах набора солей:", "opts": ["K₂SiO₃, Na₃PO₄", "KHCO₃, NaNO₃", "ZnSO₄, K₂[Zn(OH)₄]", "Na₂S, NH₄Cl"], "a": 0, "exp": "Обе соли — сильн. осн. + слаб. к-та (щел. среда)."}, {"src": "Ч.2 Равновесия", "q": "Слабокислая среда возникает при растворении соли:", "opts": ["Na₂CO₃", "Na₃PO₄", "Na₂HPO₄", "NaH₂PO₄"], "a": 3, "exp": "Два незамещённых H⁺ перевешивают гидролиз."}, {"src": "Ч.2 Равновесия", "q": "Гидролиз BiCl₃ усиливается:", "opts": ["при охлаждении", "при добавлении HCl", "при разбавлении раствора", "при ↑C(соли)"], "a": 2, "exp": "По Оствальду/Ле-Шателье — разбавление и нагревание."}, {"src": "Ч.2 Равновесия", "q": "Полный и необратимый гидролиз идёт в случае:", "opts": ["NaCl+H₂O", "Cu(NO₃)₂+H₂O", "NH₄Cl+H₂O", "Al₂(SO₄)₃+Na₂CO₃+H₂O"], "a": 3, "exp": "Совместный гидролиз до Al(OH)₃↓ и CO₂↑."}, {"src": "Ч.2 Равновесия", "q": "При разведении ацетатного буфера в 100 раз pH:", "opts": ["уменьшается", "увеличивается", "не изменяется"], "a": 2, "exp": "Отношение Cсоли/Cкислоты не меняется (а ёмкость падает)."}, {"src": "Ч.2 Равновесия", "q": "Какая буферная система НЕ входит в состав крови?", "opts": ["фосфатная", "гидрокарбонатная", "ацетатная", "белковая", "гемоглобиновая"], "a": 2, "exp": "В крови 4 системы — без ацетатной."}, {"src": "Ч.2 Равновесия", "q": "Щелочной резерв крови — мл CO₂ в об.% в расчёте на:", "opts": ["1000 мл", "100 мл", "10 мл", "1 мл"], "a": 1, "exp": "На 100 мл плазмы/сыворотки."}, {"src": "Ч.2 Равновесия", "q": "Первым при добавлении K₂CO₃ к равным C(Mn²⁺,Ba²⁺,Ca²⁺) выпадет:", "opts": ["MnCO₃ (1,8·10⁻¹¹)", "BaCO₃ (5,1·10⁻⁹)", "CaCO₃ (4,8·10⁻⁹)"], "a": 0, "exp": "Наименьшее значение Ks."}, {"src": "Ч.2 Равновесия", "q": "Для полноты осаждения Ca²⁺ из насыщенного CaSO₄ добавляют:", "opts": ["Ca(NO₃)₂", "CaCl₂", "KCl", "K₂SO₄"], "a": 3, "exp": "Одноимённый ион SO₄²⁻."}, {"src": "Ч.2 Равновесия", "q": "Степень окисления серы в тиосульфат-ионе (S₂O₃)²⁻:", "opts": ["+4", "+6", "+2", "+3"], "a": 2, "exp": "Средняя формальная с.о.: (2x − 6) = −2 → +2 (структурно два атома S неравноценны, но в тесте ответ +2)."}, {"src": "Ч.2 Равновесия", "q": "Нитраты в организме восстанавливаются до:", "opts": ["аммиака", "NO", "нитритов", "N₂"], "a": 2, "exp": "NO₂⁻ окисляют Hb в MetHb."}, {"src": "Ч.2 Равновесия", "q": "Метод, основанный на ОВР в клиническом анализе:", "opts": ["ацидометрия", "аргентометрия", "ионометрия", "оксидиметрия"], "a": 3, "exp": "Оксидиметрия (перманганатометрия и др.)."}, {"src": "Ч.2 Равновесия", "q": "Какой комплекс прочнее всего связывает Hg²⁺?", "opts": ["[Hg(CN)₄]²⁻ (Kн=4·10⁻⁴²)", "[Hg(SCN)₄]²⁻ (10⁻²²)", "[HgCl₄]²⁻ (8·10⁻¹⁶)", "[HgI₄]²⁻ (1,5·10⁻³⁰)"], "a": 0, "exp": "Меньше Kн → прочнее комплекс."}, {"src": "Ч.3 Биоэлементы", "q": "Только органогены в ряду:", "opts": ["C, H, O, N, P, Cl", "C, H, O, Na, P, S, N", "C, H, O, N, P, S"], "a": 2, "exp": "6 элементов: C, H, O, N, P, S."}, {"src": "Ч.3 Биоэлементы", "q": "Элементы с содержанием 10⁻³–10⁻⁵% в организме:", "opts": ["макроэлементы", "микроэлементы", "примесные", "органогены"], "a": 1, "exp": ">10⁻²% — макро, 10⁻³–10⁻⁵% — микро."}, {"src": "Ч.3 Биоэлементы", "q": "Отравление металлами-токсикантами происходит из-за:", "opts": ["блокирования –SH групп белков/ферментов", "реакции с углеводами", "реакции с оксонием"], "a": 0, "exp": "По теории ЖМКО мягкие КО связываются с серой."}, {"src": "Ч.3 Биоэлементы", "q": "Чужеродные для организма в-ва (пестициды, лекарства, загрязнители):", "opts": ["антибиотики", "канцерогены", "ксенобиотики", "пробиотики"], "a": 2, "exp": "Ксенобиотики."}, {"src": "Ч.3 Биоэлементы", "q": "Концентрация ионов K⁺ в клетке:", "opts": ["выше, чем Na⁺", "равна Na⁺", "ниже, чем Na⁺"], "a": 0, "exp": "K⁺ — внутриклеточный, Na⁺ — внеклеточный катион."}, {"src": "Ч.3 Биоэлементы", "q": "Массовая доля NaCl в изотоническом (физиологическом) растворе:", "opts": ["20%", "0,9%", "10%", "5%"], "a": 1, "exp": "0,9% NaCl."}, {"src": "Ч.3 Биоэлементы", "q": "С какими атомами преимущественно координируется Mg²⁺ (в хлорофилле)?", "opts": ["O", "N", "S", "P"], "a": 1, "exp": "В хлорофилле Mg²⁺ окружён 4 атомами N."}, {"src": "Ч.3 Биоэлементы", "q": "Присутствие какого иона сопровождает гидролиз АТФ?", "opts": ["Ca²⁺", "Na⁺", "Mg²⁺", "K⁺"], "a": 2, "exp": "Комплекс MgАТФ²⁻."}, {"src": "Ч.3 Биоэлементы", "q": "Для поглощения CO₂ и регенерации O₂ на подлодках применяют:", "opts": ["Li₂O и Na₂O", "Na₂O₂ и KO₂", "K₂O и NaOH"], "a": 1, "exp": "2Na₂O₂+2CO₂→2Na₂CO₃+O₂; 4KO₂+2CO₂→2K₂CO₃+3O₂."}, {"src": "Ч.3 Биоэлементы", "q": "В каких кислотах растворяется оксалат кальция CaC₂O₄?", "opts": ["только HCl и HNO₃", "только CH₃COOH", "в воде"], "a": 0, "exp": "В сильных кислотах (образуется слабая H₂C₂O₄)."}, {"src": "Ч.3 Биоэлементы", "q": "Рентгеноконтраст ЖКТ и антидот при отравлении солями Ba²⁺:", "opts": ["BaSO₄ и MgSO₄", "BaCl₂ и MgCl₂", "BaS и NaCl"], "a": 0, "exp": "Нерастворимый BaSO₄."}, {"src": "Ч.3 Биоэлементы", "q": "Координационное число Be²⁺ в гидроксокомплексе [Be(OH)₄]²⁻:", "opts": ["2", "4", "6"], "a": 1, "exp": "У Be²⁺ максимальное КЧ = 4."}, {"src": "Ч.3 Биоэлементы", "q": "Какой элемент может замещать Ca²⁺ в костной ткани?", "opts": ["Sr", "Na", "K"], "a": 0, "exp": "Изоморфизм Sr²⁺ и Ca²⁺."}, {"src": "Ч.3 Биоэлементы", "q": "В ряду Cu → Ag → Au способность восстанавливаться до металла:", "opts": ["не меняется", "возрастает", "уменьшается"], "a": 1, "exp": "Благородные металлы: Au легче всего восстановить."}, {"src": "Ч.3 Биоэлементы", "q": "При избытке водного NH₃ к раствору CuSO₄ наблюдается:", "opts": ["голубой осадок", "ярко-синий раствор [Cu(NH₃)₄]SO₄", "изменений нет"], "a": 1, "exp": "Недостаток → (CuOH)₂SO₄↓; избыток → синий раствор."}, {"src": "Ч.3 Биоэлементы", "q": "Число электронов на 3d-орбиталях атома Fe:", "opts": ["4", "5", "6"], "a": 2, "exp": "Fe: [Ar]3d⁶4s²."}, {"src": "Ч.3 Биоэлементы", "q": "Цвет осадка соли Fe²⁺ с K₃[Fe(CN)₆]:", "opts": ["белый", "зелёный", "бурый", "синий"], "a": 3, "exp": "Турнбулева синь."}, {"src": "Ч.3 Биоэлементы", "q": "Амфотерными свойствами обладает оксид хрома:", "opts": ["CrO", "CrO₃", "Cr₂O₃"], "a": 2, "exp": "CrO — осн., Cr₂O₃ — амф., CrO₃ — кисл."}, {"src": "Ч.3 Биоэлементы", "q": "Золото можно растворить в:", "opts": ["H₂SO₄ разб.", "царской водке (HNO₃+3HCl)", "HNO₃ конц.", "HCl конц."], "a": 1, "exp": "Комплексообразование [AuCl₄]⁻ + окисление."}, {"src": "Ч.3 Биоэлементы", "q": "Центральные атомы: карбоангидраза / карбоксипептидаза / каталаза:", "opts": ["Zn / Zn / Fe", "Fe / Zn / Cu", "Mg / Co / Fe"], "a": 0, "exp": "Оба первых — Zn²⁺, каталаза — Fe³⁺."}, {"src": "Ч.3 Биоэлементы", "q": "Антидот при остром отравлении KMnO₄:", "opts": ["3% HCl", "3% H₂O₂ в уксуснокислой среде", "3% NaOH", "3% NaHCO₃"], "a": 1, "exp": "Восстанавливает Mn⁺⁷ до Mn²⁺."}, {"src": "Ч.3 Биоэлементы", "q": "Чем опасен оксид углерода (II) CO?", "opts": ["раздражает глаза", "образует карбоксигемоглобин (блокирует O₂)", "имеет резкий запах"], "a": 1, "exp": "CO прочнее O₂ связывает Fe²⁺ гема."}, {"src": "Ч.3 Биоэлементы", "q": "Какой анион преобладает во внутриклеточной жидкости?", "opts": ["Cl⁻", "HCO₃⁻", "HPO₄²⁻"], "a": 2, "exp": "Снаружи — Cl⁻, внутри — фосфаты и белки."}, {"src": "Ч.3 Биоэлементы", "q": "Нехватка какого элемента вызывает эндемический зоб?", "opts": ["Al", "Br", "F", "I"], "a": 3, "exp": "Йод нужен для тироксина (Т₄)."}, {"src": "Ч.3 Биоэлементы", "q": "При горении борно-этилового эфира окраска пламени:", "opts": ["красная", "жёлтая", "зелёная", "фиолетовая"], "a": 2, "exp": "Качественная реакция на борную кислоту."}, {"src": "Ч.3 Биоэлементы", "q": "Максимальное КЧ для алюминия равно:", "opts": ["2", "4", "3", "6"], "a": 3, "exp": "Например [Al(H₂O)₆]³⁺, K₃[Al(OH)₆]."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Поглощение вещества всей массой поглотителя:", "opts": ["адсорбция", "смачивание", "абсорбция", "десорбция"], "a": 2, "exp": "Адсорбция — только на поверхности."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Укажите физическую адсорбцию (особенности):", "opts": ["необратима, хим. связь", "обратима, силы Ван-дер-Ваальса", "высокоспецифична"], "a": 1, "exp": "Хемосорбция необратима и специфична."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "По правилу Дюкло–Траубе, на одну –CH₂– группу пов. активность:", "opts": ["не меняется", "растёт в 3–3,5 раза", "падает в 3–3,5 раза"], "a": 1, "exp": "Для гомологических рядов ПАВ."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "В каком ряду растёт адсорбция из воды на акт. угле?", "opts": ["CH₃COOH, CH₃COONa, C₂H₅OH, C₃H₇OH", "C₃H₇OH, C₂H₅OH, CH₃COOH, CH₃COONa", "CH₃COONa, CH₃COOH, C₂H₅OH, C₃H₇OH"], "a": 2, "exp": "От наиболее полярного (соль) к длинноцепочечному спирту."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "К поверхностно-инактивным веществам (ПИВ) относится:", "opts": ["C₁₇H₃₅COOH", "NaCl", "C₃H₇OH"], "a": 1, "exp": "Сильные электролиты повышают σ."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "При ↑T поверхностное натяжение σ:", "opts": ["уменьшается", "увеличивается", "не меняется"], "a": 0, "exp": "Ослабляются межмолекулярные связи."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Избирательная адсорбция сильных электролитов подчиняется правилу:", "opts": ["Ребиндера", "Шилова", "Панета–Фаянса", "Гиббса"], "a": 2, "exp": "На кристалле адсорбируется родственный ион из избытка."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Размер частиц в коллоидных системах (м):", "opts": ["10⁻⁹ – 10⁻⁷", "10⁻⁶ – 10⁻⁴", "10⁻¹⁰ – 10⁻¹⁴"], "a": 0, "exp": "1–100 нм."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Молоко по классификации агрегатных состояний:", "opts": ["г/ж", "т/ж", "ж/ж (эмульсия)", "ж/г"], "a": 2, "exp": "Капли жира в воде."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Самопроизвольное слияние капель эмульсии (расслоение):", "opts": ["коалесценция", "коагуляция", "седиментация"], "a": 0, "exp": "Коагуляция — слипание тв. частиц золя."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Перенос частиц дисперсной фазы в постоянном эл. поле:", "opts": ["электролиз", "электрофорез", "электроосмос"], "a": 1, "exp": "Электроосмос — перенос среды."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Самое сильное коагулирующее действие на ОТРИЦ. золь оказывает:", "opts": ["KCl", "FeSO₄", "AlCl₃", "K₃PO₄"], "a": 2, "exp": "Al³⁺ имеет наибольший заряд катиона."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Для очистки коллоидов от ионных примесей используют:", "opts": ["электрофорез", "электроосмос", "электродиализ"], "a": 2, "exp": "Также диализ и ультрафильтрацию."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Колларгол и протаргол получают с помощью:", "opts": ["эффекта Тиндаля", "коллоидной защиты (ВМС)", "диализатора"], "a": 1, "exp": "Белки стабилизируют золь серебра."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Переход свежего осадка обратно в золь:", "opts": ["коагуляция", "седиментация", "пептизация", "старение"], "a": 2, "exp": "Обратный процесс коагуляции."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Старение геля со сжатием сетки и выделением жидкости:", "opts": ["синерезис", "коалесценция", "тиксотропия"], "a": 0, "exp": "Тиксотропия — разжижение при встряхивании."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Слияние водных оболочек частиц без объединения самих частиц:", "opts": ["желатинирование", "синерезис", "тиксотропия", "коацервация"], "a": 3, "exp": "Образуются капли-коацерваты."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "В ИЭТ (pH = ИЭТ) белок имеет МИНИМАЛЬНЫЕ:", "opts": ["молек. массу", "заряд, подвижность, гидратацию и набухание", "плотность"], "a": 1, "exp": "Удобно проводить высаливание!"}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Уравнение Доннана (1911) описывает:", "opts": ["вязкость", "броуновское движение", "перераспределение электролитов через мембрану"], "a": 2, "exp": "Мембранное равновесие с макроионами."}, {"src": "Ч.4 Коллоиды/ВМС", "q": "Фракционным высаливанием белков сыворотки получают:", "opts": ["физрастворы", "сыворотки для прививок", "гипертонические р-ры"], "a": 1, "exp": "Обратимое осаждение без денатурации."}];
+const FLASHCARDS = [{"cat": "Термодинамика", "front": "Стационарное vs равновесное состояние", "back": "В <strong>равновесном</strong> нет потоков вещества и энергии. В <strong>стационарном</strong> (живые системы) свойства постоянны <em>при наличии потоков</em>."}, {"cat": "Термодинамика", "front": "Критерий самопроизвольности (P,T=const)", "back": "<code>ΔG = ΔH − TΔS &lt; 0</code> — экзергонический процесс идёт сам."}, {"cat": "Термодинамика", "front": "Калорические коэффициенты пищи", "back": "Белки и углеводы: <strong>4,1 ккал/г</strong>.<br>Жиры: <strong>9,2 ккал/г</strong>."}, {"cat": "Термодинамика", "front": "Как катализатор влияет на K равновесия?", "back": "<strong>Никак!</strong> Снижает Eₐ и одинаково ускоряет прямую и обратную реакции."}, {"cat": "Термодинамика", "front": "Правило фаз Гиббса", "back": "<code>С = К − Ф + 2</code> (степени свободы = компоненты − фазы + 2)."}, {"cat": "Кинетика", "front": "τ₀,₅ для реакций 0, 1 и 2 порядков", "back": "0: <code>C₀/(2k)</code> · 1: <code>ln2/k</code> · 2: <code>1/(k·C₀)</code>."}, {"cat": "Кинетика", "front": "Правило Вант-Гоффа", "back": "<code>v₂/v₁ = γ^((t₂−t₁)/10)</code>, γ = 2–4."}, {"cat": "Кинетика", "front": "Что такое фармакокинетика?", "back": "Раздел фармакологии о путях введения, всасывании, распределении, метаболизме и выведении лекарств."}, {"cat": "Растворы", "front": "Закон Сеченова", "back": "Добавление электролитов <strong>снижает</strong> растворимость газов в жидкостях (высаливание)."}, {"cat": "Растворы", "front": "Плазмолиз vs Цитолиз (гемолиз)", "back": "Гипертонический → экзоосмос → <strong>плазмолиз</strong> (сморщивание).<br>Гипотонический → эндоосмос → <strong>цитолиз/гемолиз</strong>."}, {"cat": "Растворы", "front": "Онкотическое давление", "back": "Часть π крови, создаваемая <strong>белками (альбуминами)</strong> ≈ 2,5–3,5 кПа. При дефиците → отёки."}, {"cat": "Растворы", "front": "Слюна как электролит", "back": "Гипотонический р-р (pH 6,5–7,5): Na⁺, K⁺, Ca²⁺, Mg²⁺, Cl⁻, HCO₃⁻, HPO₄²⁻. Буфер + реминерализация эмали."}, {"cat": "pH и буферы", "front": "Брёнстед–Лоури vs Льюис", "back": "<strong>Брёнстед:</strong> к-та = донор H⁺, осн. = акцептор H⁺.<br><strong>Льюис:</strong> к-та = акцептор ē-пары, осн. = донор ē-пары."}, {"cat": "pH и буферы", "front": "4 буферные системы крови", "back": "Гидрокарбонатная (53%), гемоглобиновая (35%), белковая (7%), фосфатная (5%). <em>Ацетатной в крови НЕТ!</em>"}, {"cat": "pH и буферы", "front": "Ацидоз, алкалоз и щелочной резерв", "back": "Норма pH = 7,35–7,45. Ацидоз &lt;7,35; алкалоз &gt;7,45.<br>Щелочной резерв — мл CO₂ на <strong>100 мл</strong> сыворотки."}, {"cat": "pH и буферы", "front": "Уравнение Гендерсона–Хассельбаха", "back": "Кисл.: <code>pH = pKₐ + lg(Cсоли/Cк)</code>.<br>При разведении pH не меняется, ёмкость B падает!"}, {"cat": "pH и буферы", "front": "Среда солей: NH₄Cl, Na₂CO₃, NaH₂PO₄, AlCl₃", "back": "NH₄Cl и AlCl₃ — <strong>кислая</strong>.<br>Na₂CO₃ — <strong>щелочная</strong>.<br>NaH₂PO₄ — <strong>слабокислая</strong>."}, {"cat": "ПР / Комплексы", "front": "Гидроксиапатит и фторапатит", "back": "<code>Ca₅(PO₄)₃OH</code> → с F⁻ → <code>Ca₅(PO₄)₃F</code> (Kₛ меньше, устойчив к кариесу!)."}, {"cat": "ПР / Комплексы", "front": "Формулы камней (конкрементов)", "back": "Оксалат: <code>CaC₂O₄·2H₂O</code> · Фосфат: <code>Ca₃(PO₄)₂</code> · Струвит: <code>NH₄MgPO₄</code> · Ураты: соли мочевой к-ты."}, {"cat": "ПР / Комплексы", "front": "Какой комплекс прочнее по Kнест?", "back": "Тот, у которого <strong>Kнест МЕНЬШЕ</strong>!"}, {"cat": "ПР / Комплексы", "front": "Цисплатин", "back": "<em>цис-</em><code>[Pt(NH₃)₂Cl₂]</code> — противоопухолевый препарат (<em>транс-</em> неактивен)."}, {"cat": "ПР / Комплексы", "front": "Металлоферменты (центр. атомы)", "back": "Гемоглобин → <strong>Fe²⁺</strong> · Каталаза → <strong>Fe³⁺</strong> · Хлорофилл → <strong>Mg²⁺</strong> · B₁₂ → <strong>Co³⁺</strong> · Карбоангидраза/карбоксипептидаза → <strong>Zn²⁺</strong>."}, {"cat": "ПР / Комплексы", "front": "Теория ЖМКО и токсичные металлы", "back": "Мягкие ионы (Hg²⁺, Cd²⁺, Pb²⁺, As³⁺) блокируют мягкие <strong>–SH группы</strong> белков. Антидот — унитиол, ЭДТА."}, {"cat": "ОВР", "front": "KMnO₄ в 3 средах", "back": "Кислая → <strong>Mn²⁺</strong> (бесцв.)<br>Нейтральная → <strong>MnO₂↓</strong> (бурый)<br>Щелочная → <strong>MnO₄²⁻</strong> (зелёный)."}, {"cat": "ОВР", "front": "Глутатионовая редокс-система", "back": "<code>2GSH ↔ GS–SG + 2H⁺ + 2ē</code> — защита клеток от пероксидов и радикалов."}, {"cat": "ОВР", "front": "Антидоты: Ba²⁺ и KMnO₄", "back": "Ba²⁺ → <strong>MgSO₄</strong> (осаждает BaSO₄↓).<br>KMnO₄ → <strong>3% H₂O₂ + CH₃COOH</strong>."}, {"cat": "ОВР", "front": "Нитраты → нитриты → ?", "back": "Нитриты окисляют Fe²⁺ гемоглобина в Fe³⁺ → <strong>метгемоглобин</strong> (не переносит O₂)."}, {"cat": "Биоэлементы", "front": "Электронная формула Cr, Cu, Fe, Mn", "back": "Cr: <code>[Ar]3d⁵4s¹</code> · Cu: <code>[Ar]3d¹⁰4s¹</code> · Fe: <code>[Ar]3d⁶4s²</code> · Mn: <code>[Ar]3d⁵4s²</code>."}, {"cat": "Биоэлементы", "front": "Амфотерные s-/p-/d-элементы из билетов", "back": "Be (КЧ=4), Al (КЧ=6), Zn, Cr(III) (Cr₂O₃), Pb(II)."}, {"cat": "Биоэлементы", "front": "6 органогенов и 8 металлов жизни (РПД)", "back": "Органогены: <strong>C, H, O, N, P, S</strong>.<br>Металлы: <strong>K, Na, Ca, Mg, Mn, Fe, Cu, Zn</strong>."}, {"cat": "Биоэлементы", "front": "Отравление Be и Pb", "back": "Be → <strong>бериллиоз</strong>, «бериллиевый рахит».<br>Pb → <strong>сатурнизм</strong> (блок. –SH, кости)."}, {"cat": "Биоэлементы", "front": "Качеств. реакции: Cl⁻, I⁻, SO₄²⁻, Fe²⁺, H₃BO₃", "back": "Cl⁻: белый AgCl↓ (раств. в NH₃)<br>I⁻: жёлтый AgI↓<br>SO₄²⁻: белый BaSO₄↓<br>Fe²⁺: синий осадок с K₃[Fe(CN)₆]<br>H₃BO₃: зелёное пламя эфира."}, {"cat": "Биоэлементы", "front": "Регенерация O₂ на подлодках", "back": "<code>2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂↑</code><br><code>4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂↑</code>."}, {"cat": "Биоэлементы", "front": "BaSO₄ и квасцы KAl(SO₄)₂·12H₂O", "back": "BaSO₄ — рентген ЖКТ.<br>Квасцы — вяжущее, противовосп., кровоостанавливающее."}, {"cat": "Коллоиды / ВМС", "front": "Правило Дюкло–Траубе", "back": "+1 группа –CH₂– в цепи ПАВ → поверхностная активность ↑ в <strong>3–3,5 раза</strong>."}, {"cat": "Коллоиды / ВМС", "front": "Ед. изм. σ в СИ и формула Гиббса", "back": "<strong>Н/м = Дж/м²</strong>.<br><code>Г = −(C/RT)·(dσ/dC)</code>."}, {"cat": "Коллоиды / ВМС", "front": "Правило Шульце–Гарди", "back": "Коагулирует противоион; действие резко растёт с зарядом z: <strong>Al³⁺ &gt;&gt; Ba²⁺ &gt;&gt; K⁺</strong>."}, {"cat": "Коллоиды / ВМС", "front": "Явление привыкания и взаимная коагуляция", "back": "<strong>Привыкание:</strong> медленный ввод электролита повышает порог.<br><strong>Взаимная:</strong> смешение золей с разными зарядами."}, {"cat": "Коллоиды / ВМС", "front": "Синерезис, тиксотропия, коацервация, пептизация", "back": "Синерезис — сжатие геля; тиксотропия — разжижение при тряске; коацервация — слияние оболочек; пептизация — осадок→золь."}, {"cat": "Коллоиды / ВМС", "front": "ИЭТ белка и высаливание", "back": "При pH = ИЭТ заряд = 0, мин. гидратации/набухания. Высаливание обратимо (сыворотки для прививок!)."}, {"cat": "Коллоиды / ВМС", "front": "Коллоидные препараты серебра", "back": "<strong>Колларгол</strong> и <strong>протаргол</strong> — получены методом <strong>коллоидной защиты</strong> (ВМС)."}, {"cat": "Коллоиды / ВМС", "front": "Равновесие Доннана (1911)", "back": "Перераспределение электролитов по обе стороны мембраны при наличии недиффундирующих макроионов (белков)."}];
+
+// ===================== STATE =====================
+const STORAGE_KEY = 'ogu_chem_guide_v2';
+let state = { studied: [], knownCards: [] };
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (Array.isArray(s.studied)) state.studied = s.studied;
+  if (Array.isArray(s.knownCards)) state.knownCards = s.knownCards;
+} catch (e) {}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateProgress();
+}
+function updateProgress() {
+  const pct = Math.round((state.studied.length / THEORY_MODULES.length) * 100);
+  document.getElementById('header-progress-text').textContent = pct + '%';
+  document.getElementById('header-progress-bar').style.width = pct + '%';
+  document.getElementById('ov-theory-count').textContent = `${state.studied.length} / ${THEORY_MODULES.length}`;
+}
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const nxt = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', nxt);
+  try { localStorage.setItem('ogu_chem_theme', nxt); } catch (e) {}
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// Overview checklist
+function renderOverviewChecklist() {
+  const el = document.getElementById('overview-checklist');
+  el.innerHTML = THEORY_MODULES.map(m => {
+    const done = state.studied.includes(m.id);
+    return `<label class="chk-item ${done ? 'done' : ''}">
+      <input type="checkbox" data-mod="${m.id}" ${done ? 'checked' : ''} />
+      <div><strong>${m.num}. ${m.title}</strong><br><span class="xs muted">${m.rpdRef}</span></div>
+    </label>`;
+  }).join('');
+  el.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
+    toggleStudied(cb.dataset.mod, cb.checked);
+  }));
+}
+function toggleStudied(id, val) {
+  if (val) { if (!state.studied.includes(id)) state.studied.push(id); }
+  else state.studied = state.studied.filter(x => x !== id);
+  saveState();
+  renderOverviewChecklist();
+  document.querySelectorAll('.theory-cb').forEach(c => c.checked = state.studied.includes(c.dataset.mod));
+}
+document.getElementById('reset-progress-btn').addEventListener('click', () => {
+  state.studied = []; state.knownCards = []; saveState();
+  renderOverviewChecklist();
+  document.querySelectorAll('.theory-cb').forEach(c => c.checked = false);
+  updateCardUI();
+});
+
+// Theory
+function renderTheory() {
+  const c = document.getElementById('theory-container');
+  c.innerHTML = THEORY_MODULES.map((m, i) => `
+    <details class="acc theory-item" data-search="${(m.title+' '+m.tags+' '+m.rpdRef).toLowerCase()}" ${i===0?'open':''}>
+      <summary>
+        <div class="row" style="flex-wrap:nowrap;min-width:0">
+          <span class="num-box">${m.num}</span>
+          <div style="min-width:0">
+            <div style="font-weight:700">${m.title}</div>
+            <div class="xs muted">${m.rpdRef}</div>
+          </div>
+        </div>
+        <div class="row" style="flex-wrap:nowrap;flex-shrink:0">
+          <label onclick="event.stopPropagation()" class="row xs muted" style="gap:4px;cursor:pointer">
+            <input type="checkbox" class="theory-cb" data-mod="${m.id}" ${state.studied.includes(m.id)?'checked':''} />
+            <span>Изучено</span>
+          </label>
+          <span class="chev">▼</span>
+        </div>
+      </summary>
+      <div class="acc-body">${m.html}</div>
+    </details>`).join('');
+  c.querySelectorAll('.theory-cb').forEach(cb => cb.addEventListener('change', () => toggleStudied(cb.dataset.mod, cb.checked)));
+}
+document.getElementById('theory-search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.theory-item').forEach(item => {
+    const ok = !q || item.dataset.search.includes(q) || item.textContent.toLowerCase().includes(q);
+    item.classList.toggle('hidden', !ok);
+    if (q && ok) item.open = true;
+  });
+});
+document.getElementById('theory-expand-all').addEventListener('click', () => document.querySelectorAll('.theory-item:not(.hidden)').forEach(d => d.open = true));
+document.getElementById('theory-collapse-all').addEventListener('click', () => document.querySelectorAll('.theory-item').forEach(d => d.open = false));
+
+// Formulas & Qual reactions
+let activeFormulaCat = 'Все';
+function renderFormulas() {
+  const cats = ['Все', ...new Set(FORMULAS.map(f => f.cat))];
+  const fl = document.getElementById('formula-filters');
+  fl.innerHTML = cats.map(c => `<button data-cat="${c}" data-active="${c===activeFormulaCat}" class="pill-btn">${c}</button>`).join('');
+  fl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeFormulaCat = b.dataset.cat; renderFormulas(); }));
+  const list = FORMULAS.filter(f => activeFormulaCat === 'Все' || f.cat === activeFormulaCat);
+  document.getElementById('formulas-container').innerHTML = list.map(f => `
+    <div class="card stack-sm" style="justify-content:space-between">
+      <div class="stack-sm">
+        <div class="row-between"><h3>${f.title}</h3><span class="badge">${f.cat}</span></div>
+        <pre>${f.f}</pre>
+        <div class="f-vars">${f.vars}</div>
+        <div class="f-ex"><strong>📌 Пример:</strong> ${f.ex}</div>
+      </div>
+      <div class="f-trap"><strong>⚠️ На зачёте:</strong> ${f.note}</div>
+    </div>`).join('');
+}
+document.getElementById('triggers-body').innerHTML = TASK_TRIGGERS.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="mono">${r[1]}</td></tr>`).join('');
+document.getElementById('traps-body').innerHTML = UNIT_TRAPS.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="mono">${r[1]}</td><td class="muted">${r[2]}</td></tr>`).join('');
+document.getElementById('ovp-body').innerHTML = OVP_ROLES.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="muted">${r[1]}</td><td class="mono">${r[2]}</td></tr>`).join('');
+document.getElementById('qual-body').innerHTML = QUAL_REACTIONS.map(r => `<tr><td class="mono"><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+// Elements with orbital boxes
+let activeElGrp = 'Все';
+function renderOrbital(orb) {
+  if (!orb || !orb.length) return '';
+  return `<div class="orb-wrap">` + orb.map(([lbl, cells]) => `
+    <div class="orb-group">
+      <div class="orb-cells">${cells.map(v => `<span class="orb-cell">${v || '&nbsp;'}</span>`).join('')}</div>
+      <span class="orb-lbl">${lbl}</span>
+    </div>`).join('') + `</div>`;
+}
+function elBadgeClass(g) {
+  return { 'Органогены':'badge-primary', 'Металлы жизни':'badge-success', 'Микроэлементы и фон':'badge-warning', 'Токсиканты':'badge-error' }[g] || 'badge';
+}
+function renderElements() {
+  const grps = ['Все','Органогены','Металлы жизни','Микроэлементы и фон','Токсиканты'];
+  const fl = document.getElementById('element-filters');
+  fl.innerHTML = grps.map(g => `<button data-grp="${g}" data-active="${g===activeElGrp}" class="pill-btn">${g}</button>`).join('');
+  fl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeElGrp = b.dataset.grp; renderElements(); }));
+  const q = document.getElementById('element-search').value.trim().toLowerCase();
+  const list = ELEMENTS.filter(el => (activeElGrp === 'Все' || el.grp === activeElGrp) && (!q || `${el.sym} ${el.name} ${el.grp} ${el.rxns} ${el.bio}`.toLowerCase().includes(q)));
+  document.getElementById('elements-grid').innerHTML = list.length ? list.map(el => `
+    <article class="card stack-sm">
+      <div class="el-head">
+        <div class="el-tile"><span class="z">${el.z}</span><span class="sym">${el.sym}</span></div>
+        <div>
+          <h3>${el.name}</h3>
+          <span class="badge ${elBadgeClass(el.grp)}">${el.grp}</span>
+        </div>
+      </div>
+      <dl class="el-dl">
+        <div><dt>1) ПС и простое в-во:</dt> <dd class="muted">${el.pos}</dd></div>
+        <div><dt>2) Электроны и с.о.:</dt> <dd class="mono">${el.ec}</dd>${renderOrbital(el.orb)}</div>
+        <div><dt>3) Физ. свойства:</dt> <dd class="muted">${el.phys}</dd></div>
+        <div><dt>4) Реакции:</dt> <dd><div class="rxn-box mono">${el.rxns}</div></dd></div>
+        <div><dt>5) Роль и препараты:</dt> <dd>${el.bio}</dd></div>
+      </dl>
+    </article>`).join('') : `<div class="card center muted">Ничего не найдено.</div>`;
+}
+document.getElementById('element-search').addEventListener('input', renderElements);
+document.getElementById('extra-elements-body').innerHTML = EXTRA_ELEMENTS.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="mono muted">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+// Problems
+let activeProbCat = 'Все';
+function renderProblems() {
+  const cats = ['Все', ...new Set(PROBLEMS.map(p => p.cat))];
+  const fl = document.getElementById('problem-filters');
+  fl.innerHTML = cats.map(c => `<button data-cat="${c}" data-active="${c===activeProbCat}" class="pill-btn">${c}</button>`).join('');
+  fl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeProbCat = b.dataset.cat; renderProblems(); }));
+  const q = document.getElementById('problem-search').value.trim().toLowerCase();
+  const list = PROBLEMS.filter(p => (activeProbCat === 'Все' || p.cat === activeProbCat) && (!q || `${p.q} ${p.ans} ${p.src} ${p.cat}`.toLowerCase().includes(q)));
+  document.getElementById('problems-list').innerHTML = list.map(p => `
+    <details class="acc prob-item">
+      <summary style="flex-direction:column;align-items:stretch;gap:6px">
+        <div class="row-between">
+          <div class="row" style="gap:6px">
+            <span class="badge">${p.cat}</span>
+            <span class="xs muted">${p.src}</span>
+            ${p.warn ? '<span class="badge badge-warning">⚠️ Опечатка в файле</span>' : ''}
+          </div>
+          <span class="xs" style="color:var(--primary);font-weight:600">Решение <span class="chev">▼</span></span>
+        </div>
+        <div class="small" style="font-weight:600">${p.q}</div>
+      </summary>
+      <div class="acc-body stack-sm small">
+        ${p.warn ? `<div class="alert">${p.warn}</div>` : ''}
+        <div style="line-height:1.65">${p.sol}</div>
+        <div class="ok-txt">Ответ: ${p.ans}</div>
+      </div>
+    </details>`).join('');
+}
+document.getElementById('problem-search').addEventListener('input', renderProblems);
+document.getElementById('prob-expand-all').addEventListener('click', () => document.querySelectorAll('.prob-item').forEach(d => d.open = true));
+document.getElementById('prob-collapse-all').addEventListener('click', () => document.querySelectorAll('.prob-item').forEach(d => d.open = false));
+
+// Quiz
+let quizPool = [...QUIZ];
+let activeQuizSrc = 'Все';
+let quizState = { score: 0, answered: new Map() };
+let onlyErrorsMode = false;
+
+function renderQuizFilters() {
+  const srcs = ['Все', ...new Set(QUIZ.map(q => q.src))];
+  const el = document.getElementById('quiz-filters');
+  el.innerHTML = srcs.map(s => `<button data-src="${s}" data-active="${s===activeQuizSrc && !onlyErrorsMode}" class="pill-btn">${s}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    onlyErrorsMode = false;
+    activeQuizSrc = b.dataset.src;
+    quizPool = QUIZ.filter(q => activeQuizSrc === 'Все' || q.src === activeQuizSrc);
+    quizState = { score: 0, answered: new Map() };
+    renderQuizFilters();
+    renderQuiz();
+  }));
+}
+function renderQuiz() {
+  let wrongItems = [];
+  quizState.answered.forEach((picked, idx) => { if (picked !== quizPool[idx].a) wrongItems.push(idx); });
+  document.getElementById('quiz-score').textContent = quizState.score;
+  document.getElementById('quiz-answered').textContent = quizState.answered.size;
+  document.getElementById('quiz-err-count').textContent = wrongItems.length;
+  const indices = onlyErrorsMode ? wrongItems : quizPool.map((_, i) => i);
+  document.getElementById('quiz-showing').textContent = `Показано: ${indices.length}`;
+  const letters = ['а','б','в','г','д'];
+  document.getElementById('quiz-list').innerHTML = indices.length ? indices.map(idx => {
+    const item = quizPool[idx];
+    const picked = quizState.answered.get(idx);
+    const done = picked !== undefined;
+    return `<div class="card stack-sm">
+      <div class="row-between" style="align-items:flex-start">
+        <div class="small" style="font-weight:600">${idx+1}. ${item.q}</div>
+        <span class="badge xs">${item.src}</span>
+      </div>
+      <div class="quiz-opts">
+        ${item.opts.map((opt, oi) => {
+          let cls = '';
+          if (done) {
+            if (oi === item.a) cls = 'is-right';
+            else if (oi === picked) cls = 'is-wrong';
+            else cls = 'is-dim';
+          }
+          return `<button data-q="${idx}" data-o="${oi}" ${done?'disabled':''} class="quiz-opt ${cls}"><span class="mono muted">${letters[oi]})</span> ${opt}</button>`;
+        }).join('')}
+      </div>
+      ${done ? `<div class="alert ${picked===item.a?'alert-ok':'alert-err'}"><strong>${picked===item.a?'Верно!':'Неверно.'}</strong> ${item.exp}</div>` : ''}
+    </div>`;
+  }).join('') : `<div class="card center muted">${onlyErrorsMode ? 'Ошибок пока нет! 🎉' : 'Нет вопросов.'}</div>`;
+
+  document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+    const qi = Number(btn.dataset.q), oi = Number(btn.dataset.o);
+    if (quizState.answered.has(qi)) return;
+    quizState.answered.set(qi, oi);
+    if (oi === quizPool[qi].a) quizState.score++;
+    renderQuiz();
+  }));
+}
+document.getElementById('quiz-reset').addEventListener('click', () => {
+  onlyErrorsMode = false; quizState = { score: 0, answered: new Map() }; renderQuizFilters(); renderQuiz();
+});
+document.getElementById('quiz-sim-btn').addEventListener('click', () => {
+  onlyErrorsMode = false; activeQuizSrc = 'Симулятор';
+  quizPool = [...QUIZ].sort(() => Math.random() - 0.5).slice(0, 20);
+  quizState = { score: 0, answered: new Map() };
+  renderQuizFilters(); renderQuiz();
+});
+document.getElementById('quiz-errors-btn').addEventListener('click', () => {
+  onlyErrorsMode = !onlyErrorsMode;
+  renderQuizFilters(); renderQuiz();
+});
+
+// Flashcards
+let activeCardCat = 'Все';
+let cardDeck = [...FLASHCARDS];
+let cardIdx = 0;
+function renderCardFilters() {
+  const cats = ['Все', ...new Set(FLASHCARDS.map(c => c.cat))];
+  const el = document.getElementById('card-filters');
+  el.innerHTML = cats.map(c => `<button data-cat="${c}" data-active="${c===activeCardCat}" class="pill-btn">${c}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    activeCardCat = b.dataset.cat;
+    cardDeck = FLASHCARDS.filter(c => activeCardCat === 'Все' || c.cat === activeCardCat);
+    cardIdx = 0; renderCardFilters(); updateCardUI();
+  }));
+}
+function updateCardUI() {
+  const st = document.getElementById('flashcard-stage');
+  st.classList.remove('flipped');
+  document.getElementById('card-total-count').textContent = FLASHCARDS.length;
+  document.getElementById('card-known-count').textContent = state.knownCards.length;
+  if (!cardDeck.length) return;
+  const c = cardDeck[cardIdx];
+  const k = FLASHCARDS.indexOf(c);
+  document.getElementById('card-position').textContent = `Карточка ${cardIdx+1} из ${cardDeck.length}`;
+  document.getElementById('card-cat').textContent = c.cat;
+  document.getElementById('card-front').innerHTML = c.front;
+  document.getElementById('card-back').innerHTML = c.back;
+  document.getElementById('card-hint').textContent = `Раздел: ${c.cat}`;
+  document.getElementById('card-status-badge').innerHTML = state.knownCards.includes(k) ? '<span class="ok-txt">✅ Знаю</span>' : '';
+}
+document.getElementById('flashcard-stage').addEventListener('click', () => document.getElementById('flashcard-stage').classList.toggle('flipped'));
+document.getElementById('card-next').addEventListener('click', () => { cardIdx = (cardIdx+1)%cardDeck.length; updateCardUI(); });
+document.getElementById('card-prev').addEventListener('click', () => { cardIdx = (cardIdx-1+cardDeck.length)%cardDeck.length; updateCardUI(); });
+document.getElementById('card-know').addEventListener('click', () => {
+  const k = FLASHCARDS.indexOf(cardDeck[cardIdx]);
+  if (!state.knownCards.includes(k)) state.knownCards.push(k);
+  saveState(); cardIdx = (cardIdx+1)%cardDeck.length; updateCardUI();
+});
+document.getElementById('card-repeat').addEventListener('click', () => {
+  const k = FLASHCARDS.indexOf(cardDeck[cardIdx]);
+  state.knownCards = state.knownCards.filter(x => x !== k);
+  saveState(); cardIdx = (cardIdx+1)%cardDeck.length; updateCardUI();
+});
+document.getElementById('card-shuffle').addEventListener('click', () => {
+  cardDeck = [...cardDeck].sort(() => Math.random() - 0.5); cardIdx = 0; updateCardUI();
+});
+document.addEventListener('keydown', e => {
+  if (document.getElementById('tab-cards').classList.contains('hidden') || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); document.getElementById('flashcard-stage').classList.toggle('flipped'); }
+  else if (e.code === 'ArrowRight') { cardIdx = (cardIdx+1)%cardDeck.length; updateCardUI(); }
+  else if (e.code === 'ArrowLeft') { cardIdx = (cardIdx-1+cardDeck.length)%cardDeck.length; updateCardUI(); }
+});
+
+// Init
+renderOverviewChecklist();
+renderTheory();
+renderFormulas();
+renderElements();
+renderProblems();
+renderQuizFilters();
+renderQuiz();
+renderCardFilters();
+updateCardUI();
+updateProgress();
+</script>
+</body>
+</html>
